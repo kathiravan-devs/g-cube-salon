@@ -11,11 +11,7 @@ const navLinks = [
     { name: 'Contact', href: '/contact' },
 ];
 
-interface GalleryNavProps {
-    phoneHref: string;
-}
-
-export function GalleryNav({ phoneHref }: GalleryNavProps) {
+export function GalleryNav({ phoneHref }) {
     const [menuOpen, setMenuOpen] = useState(false);
 
     return (

@@ -1,14 +1,14 @@
-import { useId, useState, type FormEvent } from "react";
+import { useId, useState } from "react";
 import { CalendarDays } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
-import { categories, getServices, type AudienceTab } from "../../data/services";
+import { categories, getServices } from "../../data/services";
 import { salon, whatsappLink } from "../../data/salon";
 import { buildBookingMessage, getUpcomingDays, TIME_SLOTS } from "../../data/booking";
 import "./quick-booking.css";
 
 const NOT_SURE = "not-sure";
 
-const AUDIENCES: { id: AudienceTab; label: string }[] = [
+const AUDIENCES = [
     { id: "men", label: "Men" },
     { id: "women", label: "Women" },
 ];
@@ -16,7 +16,7 @@ const AUDIENCES: { id: AudienceTab; label: string }[] = [
 export function QuickBooking() {
     const uid = useId();
 
-    const [audience, setAudience] = useState<AudienceTab>("men");
+    const [audience, setAudience] = useState("men");
     const [serviceId, setServiceId] = useState("");
     const [dayValue, setDayValue] = useState("");
     const [timeValue, setTimeValue] = useState("");
@@ -29,12 +29,12 @@ export function QuickBooking() {
         .map((category) => ({ category, items: getServices(category.id, audience) }))
         .filter(({ items }) => items.length > 0);
 
-    function chooseAudience(next: AudienceTab) {
+    function chooseAudience(next) {
         setAudience(next);
         setServiceId(""); // the old choice may not exist for the other audience
     }
 
-    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    function handleSubmit(event) {
         event.preventDefault(); // the browser has already checked the required fields
 
         const service =

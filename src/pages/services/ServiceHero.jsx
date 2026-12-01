@@ -2,20 +2,7 @@
 import { useId } from 'react';
 import './service-hero.css';
 
-type Gender = 'men' | 'women';
-
-interface ServiceHeroProps {
-  gender?: Gender;
-}
-
-const HERO_CONTENT: Record<
-  Gender,
-  {
-    title: string[];
-    text: string;
-    alt: string;
-  }
-> = {
+const HERO_CONTENT = {
   women: {
     title: ['The Art of', 'Personal Style'],
     text: 'From a fresh cut to complete transformation, our services are designed to bring out the best version of you.',
@@ -29,7 +16,7 @@ const HERO_CONTENT: Record<
   },
 };
 
-export function ServiceHero({ gender = 'men'}: ServiceHeroProps) {
+export function ServiceHero({ gender = 'men'}) {
   const { title, text, alt } = HERO_CONTENT[gender];
   const headingId = useId();
 

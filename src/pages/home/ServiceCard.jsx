@@ -4,7 +4,6 @@ import {
   Palette,
   ScanFace,
   Star,
-  type LucideIcon,
   ArrowRight,
   Droplets,
   Flower2,
@@ -15,14 +14,13 @@ import {
   categories,
   getPriceLabel,
   getServices,
-  type AudienceTab,
 } from "../../data/services";
 import "../../styles/buttons.css"
 import "./service-card.css";
 
 
 
-const categoryIcons: Record<string, LucideIcon> = {
+const categoryIcons = {
   hair: Scissors,
   colouring: Palette,
   "hair-treatments": Droplets,
@@ -31,7 +29,7 @@ const categoryIcons: Record<string, LucideIcon> = {
   "skin-treatments": ScanFace,
 };
 
-const tabs: { id: AudienceTab; label: string }[] = [
+const tabs = [
   { id: "men", label: "Men" },
   { id: "women", label: "Women" },
 ];
@@ -39,7 +37,7 @@ categories.forEach((c) =>
   console.log(c.id, "men:", getServices(c.id, "men").length, "women:", getServices(c.id, "women").length)
 );
 export function OurServices() {
-  const [audience, setAudience] = useState<AudienceTab>("men");
+  const [audience, setAudience] = useState("men");
 
   // Skip categories with nothing for the selected audience
   const cards = categories

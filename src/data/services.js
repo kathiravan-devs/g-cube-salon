@@ -1,24 +1,6 @@
-export type Audience = "men" | "women" | "all"; // "all" = same price on both sheets
-export type PriceType = "fixed" | "from";
-
-export interface Category {
-    id: string;
-    title: string;
-    summary: { men: string; women: string }; // may only name services that exist on BOTH sheets
-    image: string;
-}
-
-export interface Service {
-    id: string;
-    name: string;
-    categoryId: string;
-    audience: Audience;
-    price: number; // whole rupees
-    priceType: PriceType;
-    note?: string;
-}
-
-export const categories: Category[] = [
+// Category: { id, title, summary: { men, women }, image }
+// summary may only name services that exist on BOTH sheets.
+export const categories = [
     {
         id: "hair",
         title: "Hair Services",
@@ -70,7 +52,11 @@ export const categories: Category[] = [
     }
 ];
 
-export const services: Service[] = [
+// Service: { id, name, categoryId, audience, price, priceType, note? }
+//   audience:  "men" | "women" | "all"  ("all" = same price on both sheets)
+//   price:     whole rupees
+//   priceType: "fixed" | "from"
+export const services = [
 
     // ---------- Hair ----------
     { id: "hair-cut-men", name: "Hair cut", categoryId: "hair", audience: "men", price: 250, priceType: "fixed" },
@@ -149,12 +135,10 @@ export const services: Service[] = [
 
 
 
-/** The two toggle options. "all" rows (same price on both sheets) show under both. */
-export type AudienceTab = Exclude<Audience, "all">;
+export const formatPrice = (price) => `₹${price.toLocaleString("en-IN")}`;
 
-export const formatPrice = (price: number) => `₹${price.toLocaleString("en-IN")}`;
-
-export function getServices(categoryId: string, audience: AudienceTab): Service[] {
+/** audience is one of the two toggle options: "men" | "women". "all" rows (same price on both sheets) show under both. */
+export function getServices(categoryId, audience) {
     return services.filter(
         (s) =>
             s.categoryId === categoryId &&
@@ -162,7 +146,7 @@ export function getServices(categoryId: string, audience: AudienceTab): Service[
     );
 }
 
-export function getPriceLabel(items: Service[]): string {
+export function getPriceLabel(items) {
     if (items.length === 0) return ""; // Math.min() of nothing is Infinity
 
     const prices = items.map((s) => s.price);

@@ -1,27 +1,18 @@
-import type { ElementType } from "react";
 import { Clock, ExternalLink, MapPin, Phone } from "lucide-react";
 import { salon } from "../../data/salon";
 import "./contact-info.css";
 
 // The shop-front photo is optional: the tile appears only while this file exists.
 // Swap in a real photo with the same name (.png, .jpg or .webp) and nothing else changes.
-const shopPhotos = import.meta.glob<string>("../../assets/g-cube-store.{png,jpg,jpeg,webp}", {
+const shopPhotos = import.meta.glob("../../assets/g-cube-store.{png,jpg,jpeg,webp}", {
     eager: true,
     query: "?url",
     import: "default",
 });
-const shopPhoto: string | undefined = Object.values(shopPhotos)[0];
+const shopPhoto = Object.values(shopPhotos)[0];
 
-interface Fact {
-    id: string;
-    label: string;
-    value: string;
-    note?: string;
-    href?: string;
-    Icon: ElementType;
-}
-
-const facts: Fact[] = [
+// Each fact: { id, label, value, note?, href?, Icon } (Icon is a component)
+const facts = [
     { id: "phone", label: "Phone", value: salon.phone, note: "Tap to call", href: salon.phoneHref, Icon: Phone },
     {
         id: "address",

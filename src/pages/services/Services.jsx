@@ -12,10 +12,8 @@ import { BookingSection } from "../../components/BookingSection";
 import "../../styles/buttons.css";
 import "./services.css";
 
-export type Gender = "men" | "women";
-
 export function Services() {
-  const [gender, setGender] = useState<Gender>("men");
+  const [gender, setGender] = useState("men");
 
   return (
     <>

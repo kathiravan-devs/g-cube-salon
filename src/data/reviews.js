@@ -1,12 +1,5 @@
-export interface Review {
-    id: string;
-    name: string;
-    rating: 1 | 2 | 3 | 4 | 5;
-    comment: string;
-    source: "Google";
-}
-
-export const reviews: Review[] = [
+// Each review: { id, name, rating (1 to 5), comment, source }
+export const reviews = [
     {
         id: "1",
         name: "Krishna",

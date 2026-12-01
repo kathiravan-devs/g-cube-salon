@@ -15,7 +15,7 @@ const googleListing = {
     writeUrl: '', // the "ask for reviews" link from Google Business Profile
 }
 
-function getInitials(name: string) {
+function getInitials(name) {
     return name
         .split(' ')
         .filter(Boolean)
@@ -24,7 +24,7 @@ function getInitials(name: string) {
         .join('')
 }
 
-function StarRating({ rating }: { rating: number }) {
+function StarRating({ rating }) {
     const filled = Math.round(rating)
 
     return (

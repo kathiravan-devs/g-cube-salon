@@ -1,22 +1,10 @@
 import { useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import {
-    categories,
-    services,
-    formatPrice,
-    type AudienceTab,
-    type Service,
-} from "../../data/services";
+import { categories, services, formatPrice } from "../../data/services";
 import { salon } from "../../data/salon";
-import type { Gender } from "./Services";
 import "./service-browser.css";
 
-interface ServicesBrowserProps {
-    audience: Gender;
-    onAudienceChange: (audience: Gender) => void;
-}
-
-function ServiceRow({ service }: { service: Service }) {
+function ServiceRow({ service }) {
 
     return (
         <li className="service-row">
@@ -54,7 +42,7 @@ function ServiceRow({ service }: { service: Service }) {
 export function ServicesBrowser({
     audience,
     onAudienceChange,
-}: ServicesBrowserProps) {
+}) {
     const [activeCategory, setActiveCategory] = useState("all");
 
     // Everything this audience can see ("all" = same price on both sheets)
@@ -97,7 +85,7 @@ export function ServicesBrowser({
         [visibleCategories, audienceServices, activeCategory],
     );
 
-    function changeAudience(nextAudience: AudienceTab) {
+    function changeAudience(nextAudience) {
         onAudienceChange(nextAudience);
         setActiveCategory("all");
     }

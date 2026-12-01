@@ -36,7 +36,7 @@ export function TransformationSection() {
 
                 {/* After Image */}
                 <img
-                    src="/images/gallery/transformation-after.jpg"
+                    src="/images/gallery/transformation-after.png"
                     alt="Finished salon hairstyle"
                     className="comparison-image after-image"
                     loading="lazy"
@@ -51,7 +51,7 @@ export function TransformationSection() {
                     }}
                 >
                     <img
-                        src="/images/gallery/transformation-before.jpg"
+                        src="/images/gallery/transformation-before.png"
                         alt="Original hairstyle before transformation"
                         className="comparison-image"
                         loading="lazy"

@@ -12,12 +12,12 @@ export const salon = {
     whatsapp: "918438328069",
     hours: "9:00 AM – 9:00 PM",
     hoursNote: "Mon – Sun",          
-    closedWeekdays: [] as number[],  
+    closedWeekdays: [],  
     social: {
         instagram: 'https://wa.me/${salon.whatsapp}',
         facebook: 'https://wa.me/${salon.whatsapp}'
     }
 };
 
-export const whatsappLink = (message: string) =>
+export const whatsappLink = (message) =>
     `https://wa.me/${salon.whatsapp}?text=${encodeURIComponent(message)}`;

@@ -6,12 +6,6 @@ import {
   useState,
 } from "react";
 
-import type {
-  CSSProperties,
-  MouseEvent,
-  TouchEvent,
-} from "react";
-
 import { salon } from "../../data/salon";
 
 import "./look-book.css";
@@ -20,31 +14,8 @@ import "./look-book.css";
 const WHATSAPP_NUMBER = salon.whatsapp;
 const PAGE_SIZE = 8;
 
-// Types
-type Category = "all" | "men" | "women" | "bridal" | "beard";
-
-type LookCategory = Exclude<Category, "all">;
-
-type HairType = "fade" | "long" | "updo" | "beard";
-
-interface Look {
-  t: string;
-  s: string;
-  c: LookCategory;
-  k: HairType;
-  src?: string;
-}
-
-interface LookWithImage extends Look {
-  src: string;
-}
-
-interface GalleryItemStyle extends CSSProperties {
-  "--d": number;
-}
-
 // Categories
-const CATEGORIES: Record<Category, string> = {
+const CATEGORIES = {
   all: "All",
   men: "Men's Cuts",
   women: "Women's Styles",
@@ -53,13 +24,16 @@ const CATEGORIES: Record<Category, string> = {
 };
 
 // Gallery data
-const LOOKS: Look[] = [
+// t = title, s = subtitle, c = category ("men" | "women" | "bridal" | "beard"),
+// k = hair type ("fade" | "long" | "updo" | "beard"), src = optional image
+// (without src, a generated placeholder artwork is used)
+const LOOKS = [
   {
     t: "Skin Fade + Textured Top",
     s: "Modern. Clean. Timeless.",
     c: "men",
     k: "fade",
-    src: "./service-hero-men.png"
+    src: "/images/gallery/transformation-after.png"
   },
   {
     t: "Layered Cut + Soft Waves",
@@ -154,7 +128,7 @@ const LOOKS: Look[] = [
 ];
 
 // Temporary SVG artwork
-function createArtwork(type: HairType, index: number): string {
+function createArtwork(type, index) {
   const skin = ["#b98466", "#c8946f", "#a8705a", "#d3a183"][index % 4];
 
   const hair =
@@ -212,21 +186,21 @@ function createArtwork(type: HairType, index: number): string {
 }
 
 // Add images to gallery data
-const LOOKBOOK: LookWithImage[] = LOOKS.map((look, index) => ({
+const LOOKBOOK = LOOKS.map((look, index) => ({
   ...look,
   src: look.src || createArtwork(look.k, index),
 }));
 
 // Component
 export default function Lookbook() {
-  const [activeCategory, setActiveCategory] = useState<Category>("all");
-  const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
-  const [activeIndex, setActiveIndex] = useState<number>(0);
-  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isOpen, setIsOpen] = useState(false);
 
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const openerRef = useRef<HTMLButtonElement>(null);
-  const touchStartX = useRef<number | null>(null);
+  const dialogRef = useRef(null);
+  const openerRef = useRef(null);
+  const touchStartX = useRef(null);
 
   // Filter gallery
   const filteredLooks = useMemo(() => {
@@ -242,41 +216,38 @@ export default function Lookbook() {
   const visibleLooks = filteredLooks.slice(0, visibleCount);
 
   // Category filter
-  function handleFilter(category: Category): void {
+  function handleFilter(category) {
     setActiveCategory(category);
     setVisibleCount(PAGE_SIZE);
     setActiveIndex(0);
   }
 
   // Load more
-  function handleLoadMore(): void {
+  function handleLoadMore() {
     setVisibleCount((previous) => previous + PAGE_SIZE);
   }
 
   // Open lightbox
-  function openLightbox(
-    index: number,
-    event: MouseEvent<HTMLButtonElement>
-  ): void {
+  function openLightbox(index, event) {
     openerRef.current = event.currentTarget;
     setActiveIndex(index);
     setIsOpen(true);
   }
 
   // Close lightbox
-  function closeLightbox(): void {
+  function closeLightbox() {
     setIsOpen(false);
   }
 
   // Next image
-  function showNext(): void {
+  function showNext() {
     setActiveIndex((previous) =>
       (previous + 1) % filteredLooks.length
     );
   }
 
   // Previous image
-  function showPrevious(): void {
+  function showPrevious() {
     setActiveIndex((previous) =>
       (previous - 1 + filteredLooks.length) %
       filteredLooks.length
@@ -300,7 +271,7 @@ export default function Lookbook() {
   useEffect(() => {
     if (!isOpen) return;
 
-    function handleKeyDown(event: KeyboardEvent): void {
+    function handleKeyDown(event) {
       if (event.key === "ArrowRight") showNext();
       if (event.key === "ArrowLeft") showPrevious();
     }
@@ -313,19 +284,19 @@ export default function Lookbook() {
   }, [isOpen, filteredLooks.length]);
 
   // Restore focus after closing
-  function handleDialogClose(): void {
+  function handleDialogClose() {
     setIsOpen(false);
     openerRef.current?.focus();
   }
 
   // Mobile swipe
-  function handleTouchStart(event: TouchEvent<HTMLDivElement>): void {
-    if ((event.target as HTMLElement).closest(".thumbs")) return;
+  function handleTouchStart(event) {
+    if (event.target.closest(".thumbs")) return;
 
     touchStartX.current = event.touches[0].clientX;
   }
 
-  function handleTouchEnd(event: TouchEvent<HTMLDivElement>): void {
+  function handleTouchEnd(event) {
     if (touchStartX.current === null) return;
 
     const difference =
@@ -364,7 +335,7 @@ export default function Lookbook() {
 
       {/* Filters */}
       <div className="filters" role="group" aria-label="Filter looks">
-        {(Object.entries(CATEGORIES) as [Category, string][]).map(
+        {Object.entries(CATEGORIES).map(
           ([key, label]) => (
             <button
               key={key}
@@ -384,7 +355,7 @@ export default function Lookbook() {
         {visibleLooks.map((look, index) => (
           <li
             key={look.t}
-            style={{ "--d": index % PAGE_SIZE } as GalleryItemStyle}
+            style={{ "--d": index % PAGE_SIZE }}
           >
             <button
               type="button"

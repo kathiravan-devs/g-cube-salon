@@ -1,11 +1,6 @@
 
 
-export interface Images {
-    id : number,
-    imageURL: string
-}
-
-export const images: Images[] = [
+export const images = [
     {
         id: 1,
         imageURL: '/images/not-ready.png'
