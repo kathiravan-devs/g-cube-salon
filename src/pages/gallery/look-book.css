@@ -1,12 +1,12 @@
-/* Lookbook gallery. Reads the site's :root tokens (none are defined here):
-   --font-heading --font-body --dark --dark-rgb --dark-2 --white --text-muted
-   --text-subtle --accent --accent-hover --gold --dark-gold --line --line-strong
-   --whatsapp --page-padding */
+
+/* ========================================
+   G CUBE SALON — LOOKBOOK
+   Uses global design tokens from :root
+======================================== */
 
 .gal {
   max-width: 1240px;
-  margin: 0 auto;
-  margin-bottom: 40px;
+  margin: 0 auto 40px;
   padding: clamp(56px, 9vw, 112px) var(--page-padding);
   color: var(--white);
   background-color: var(--dark-2);
@@ -15,15 +15,18 @@
   border-bottom: 1px solid var(--line);
 }
 
-/* buttons don't inherit the body font by default */
 .gal button,
 .lookbook-dialog button {
   font-family: inherit;
 }
 
+/* ========================================
+   HEADER
+======================================== */
+
 .head h2 {
   margin: 0;
-  font: 600 clamp(2.4rem, 6vw, 4rem)/1.05 var(--font-heading);
+  font: 600 clamp(2.4rem, 6vw, 4rem) / 1.05 var(--font-heading);
   letter-spacing: -0.01em;
 }
 
@@ -39,12 +42,15 @@
   line-height: 1.7;
 }
 
-/* Filters */
+/* ========================================
+   CATEGORY FILTERS
+======================================== */
 
 .filters {
   display: flex;
   gap: 10px;
-  margin: 0 calc(var(--page-padding) * -1) clamp(20px, 3.5vw, 32px);
+  margin: 0 calc(var(--page-padding) * -1)
+    clamp(20px, 3.5vw, 32px);
   padding: 6px var(--page-padding);
   overflow-x: auto;
   scrollbar-width: none;
@@ -58,18 +64,21 @@
 
 .chip {
   flex: none;
-  scroll-snap-align: center;
   padding: 10px 20px;
-  border-radius: 99px;
   border: 1px solid var(--line);
+  border-radius: 99px;
   background: transparent;
   color: var(--text-subtle);
   font-size: 0.85rem;
   font-weight: 500;
   letter-spacing: 0.02em;
   white-space: nowrap;
+  scroll-snap-align: center;
   cursor: pointer;
-  transition: 0.25s;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
 }
 
 .chip:hover {
@@ -88,15 +97,17 @@
   border-color: var(--accent-hover);
 }
 
-/* Gallery grid */
+/* ========================================
+   GALLERY GRID
+======================================== */
 
 .grid {
-  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 18px);
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: clamp(10px, 1.6vw, 18px);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
 }
 
 .grid li {
@@ -106,8 +117,8 @@
 }
 
 .tile {
-  display: block;
   position: relative;
+  display: block;
   width: 100%;
   aspect-ratio: 1 / 1.08;
   padding: 0;
@@ -115,8 +126,8 @@
   border-radius: 16px;
   overflow: hidden;
   background: var(--dark-2);
-  cursor: zoom-in;
   isolation: isolate;
+  cursor: zoom-in;
 }
 
 .tile img {
@@ -128,14 +139,16 @@
 }
 
 .tile::after {
-  content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
   box-shadow: inset 0 0 0 1px var(--line);
-  transition: box-shadow 0.3s;
+  content: "";
   pointer-events: none;
+  transition: box-shadow 0.3s ease;
 }
+
+/* Photo caption */
 
 .cap {
   position: absolute;
@@ -143,14 +156,20 @@
   display: grid;
   gap: 2px;
   padding: 36px 12px 12px;
-  text-align: left;
   color: var(--white);
-  background: linear-gradient(to top, rgba(var(--dark-rgb), 0.92), transparent);
-  transition: opacity 0.3s, transform 0.3s;
+  text-align: left;
+  background: linear-gradient(
+    to top,
+    rgba(var(--dark-rgb), 0.92),
+    transparent
+  );
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
 }
 
 .cap b {
-  font: 700 clamp(1rem, 3vw, 1.2rem)/1.2 var(--font-heading);
+  font: 700 clamp(1rem, 3vw, 1.2rem) / 1.2 var(--font-heading);
 }
 
 .cap small {
@@ -161,6 +180,8 @@
   text-transform: uppercase;
 }
 
+/* Desktop hover */
+
 @media (hover: hover) {
   .cap {
     opacity: 0;
@@ -170,7 +191,7 @@
   .tile:hover .cap,
   .tile:focus-visible .cap {
     opacity: 1;
-    transform: none;
+    transform: translateY(0);
   }
 
   .tile:hover img {
@@ -182,7 +203,9 @@
   }
 }
 
-/* Load more + Book this Look */
+/* ========================================
+   LOAD MORE
+======================================== */
 
 .more {
   display: flex;
@@ -205,16 +228,19 @@
   justify-content: center;
   gap: 10px;
   padding: 14px 30px;
-  border-radius: 99px;
   border: 1.5px solid var(--gold);
+  border-radius: 99px;
   background: transparent;
   color: var(--white);
   font-size: 0.9rem;
   font-weight: 500;
   letter-spacing: 0.02em;
   text-decoration: none;
-  transition: 0.25s;
   cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
 }
 
 .btn-more:hover,
@@ -229,18 +255,16 @@
   border-color: var(--dark-gold);
 }
 
-/* brand green on the icon only; dark on hover so it stays visible on gold */
-.cta svg {
-  color: var(--whatsapp);
-}
-
-.cta:hover svg {
-  color: inherit;
-}
-
-/* Lightbox */
+/* ========================================
+   LIGHTBOX DIALOG
+======================================== */
 
 .lookbook-dialog {
+  position: fixed;
+  width: min(920px, 94vw);
+  height: min(540px, 90dvh);
+  max-width: none;
+  max-height: none;
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -248,10 +272,6 @@
   background: var(--dark-2);
   color: var(--white);
   font-family: var(--font-body);
-  width: min(920px, 94vw);
-  height: min(540px, 90dvh);
-  max-width: none;
-  max-height: none;
 }
 
 .lookbook-dialog[open] {
@@ -260,15 +280,18 @@
   animation: pop 0.3s ease;
 }
 
-/* fallback: older browsers don't pass :root variables to ::backdrop */
 .lookbook-dialog::backdrop {
   background: rgba(var(--dark-rgb, 8, 8, 8), 0.86);
   backdrop-filter: blur(6px);
 }
 
+/* Lightbox image */
+
 .lb-media {
   position: relative;
+  min-width: 0;
   min-height: 0;
+  overflow: hidden;
   background: var(--dark);
   touch-action: pan-y;
 }
@@ -279,24 +302,32 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  animation: fade 0.35s;
+  animation: fade 0.35s ease;
 }
+
+/* Previous and next buttons */
 
 .nav {
   position: absolute;
   top: calc(50% - 40px);
   z-index: 2;
+  display: grid;
   width: 44px;
   height: 44px;
-  display: grid;
+  padding: 0;
   place-items: center;
-  border-radius: 50%;
   border: 1px solid var(--line-strong);
+  border-radius: 50%;
   background: rgba(var(--dark-rgb), 0.55);
   color: var(--white);
+  font-size: 1.8rem;
+  line-height: 1;
   backdrop-filter: blur(6px);
-  transition: 0.25s;
   cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease,
+    background-color 0.25s ease;
 }
 
 .nav:hover {
@@ -304,22 +335,29 @@
   color: var(--gold);
 }
 
-.prev { left: 14px; }
-.next { right: 14px; }
+.prev {
+  left: 14px;
+}
+
+.next {
+  right: 14px;
+}
+
+/* Thumbnail navigation */
 
 .thumbs {
   position: absolute;
-  z-index: 2;
-  left: 12px;
   right: 12px;
   bottom: 12px;
+  left: 12px;
+  z-index: 2;
   display: flex;
   gap: 8px;
   padding: 8px;
   overflow-x: auto;
-  scrollbar-width: none;
   border-radius: 12px;
   background: rgba(var(--dark-rgb), 0.72);
+  scrollbar-width: none;
   backdrop-filter: blur(6px);
 }
 
@@ -332,8 +370,10 @@
   border-radius: 8px;
   overflow: hidden;
   opacity: 0.6;
-  transition: 0.25s;
   cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    opacity 0.25s ease;
 }
 
 .thumbs button[aria-current="true"] {
@@ -348,11 +388,15 @@
   object-fit: cover;
 }
 
+/* ========================================
+   LIGHTBOX TOP BAR
+======================================== */
+
 .lb-top {
   position: absolute;
-  z-index: 4;
   top: 14px;
   right: 14px;
+  z-index: 4;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -361,41 +405,48 @@
 }
 
 .x {
+  display: grid;
   width: 38px;
   height: 38px;
-  display: grid;
-  place-items: center;
   padding: 0;
+  place-items: center;
   border: 0;
   border-radius: 50%;
   background: transparent;
   color: var(--white);
+  font-size: 1.5rem;
   cursor: pointer;
+  transition: background-color 0.25s ease;
 }
 
 .x:hover {
   background: var(--line);
 }
 
+/* ========================================
+   LIGHTBOX DETAILS
+======================================== */
+
 .lb-info {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: flex-start;
+  justify-content: center;
   gap: 10px;
   padding: clamp(24px, 4vw, 44px);
-  overflow: auto;
+  overflow-y: auto;
 }
 
 .lb-info h3 {
   margin: 0;
-  font: 600 clamp(1.9rem, 3.4vw, 2.6rem)/1.1 var(--font-heading);
+  font: 600 clamp(1.9rem, 3.4vw, 2.6rem) / 1.1 var(--font-heading);
 }
 
 .lb-info p {
   margin: 0;
   color: var(--text-muted);
   font-size: 0.95rem;
+  line-height: 1.6;
 }
 
 .lb-info hr {
@@ -405,21 +456,23 @@
   border-top: 1px solid var(--dark-gold);
 }
 
-/* Responsive */
+/* ========================================
+   TABLET AND DESKTOP
+======================================== */
+
+@media (min-width: 720px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 
 @media (min-width: 760px) {
   .filters {
     justify-content: center;
     flex-wrap: wrap;
-    overflow: visible;
     margin-inline: 0;
     padding-inline: 0;
-  }
-}
-
-@media (min-width: 720px) {
-  .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
   }
 }
 
@@ -428,6 +481,10 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* ========================================
+   MOBILE
+======================================== */
 
 @media (max-width: 719px) {
   .lookbook-dialog {
@@ -452,7 +509,8 @@
   }
 
   .lb-info {
-    padding: 20px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+    padding: 20px 20px
+      calc(24px + env(safe-area-inset-bottom, 0px));
   }
 
   .cta {
@@ -469,43 +527,14 @@
   }
 }
 
-/* Needed by the lightbox/Load More script */
-
-.btn-more[hidden] {
-  display: none;
-}
-
-html.lock {
-  overflow: hidden;
-}
+/* ========================================
+   ACCESSIBILITY
+======================================== */
 
 .gal :focus-visible,
 .lookbook-dialog :focus-visible {
   outline: 2px solid var(--gold);
-  outline-offset: 2px;
-}
-
-/* Animations */
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-
-@keyframes fade {
-  from {
-    opacity: 0;
-    transform: scale(1.02);
-  }
-}
-
-@keyframes pop {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.98);
-  }
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -516,5 +545,45 @@ html.lock {
   .lookbook-dialog * {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }

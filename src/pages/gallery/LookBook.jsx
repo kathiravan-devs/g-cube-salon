@@ -1,5 +1,6 @@
 
 import {
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -7,14 +8,10 @@ import {
 } from "react";
 
 import { salon } from "../../data/salon";
-
 import "./look-book.css";
 
-// Configuration
-const WHATSAPP_NUMBER = salon.whatsapp;
 const PAGE_SIZE = 8;
 
-// Categories
 const CATEGORIES = {
   all: "All",
   men: "Men's Cuts",
@@ -23,175 +20,107 @@ const CATEGORIES = {
   beard: "Beard & Grooming",
 };
 
-// Gallery data
-// t = title, s = subtitle, c = category ("men" | "women" | "bridal" | "beard"),
-// k = hair type ("fade" | "long" | "updo" | "beard"), src = optional image
-// (without src, a generated placeholder artwork is used)
+// Add each real photo to: public/images/gallery/
+// The src value must match the photo's filename.
 const LOOKS = [
   {
-    t: "Skin Fade + Textured Top",
-    s: "Modern. Clean. Timeless.",
-    c: "men",
-    k: "fade",
-    src: "/images/gallery/transformation-after.png"
+    title: "Skin Fade + Textured Top",
+    subtitle: "Modern. Clean. Timeless.",
+    category: "men",
+    src: "/images/gallery/skin-fade.webp",
   },
   {
-    t: "Layered Cut + Soft Waves",
-    s: "Movement that frames your face.",
-    c: "women",
-    k: "long",
+    title: "Layered Cut + Soft Waves",
+    subtitle: "Movement that frames your face.",
+    category: "women",
+    src: "/images/gallery/layered-waves.webp",
   },
   {
-    t: "Bridal Curl Updo",
-    s: "Made for the biggest day.",
-    c: "bridal",
-    k: "updo",
+    title: "Bridal Curl Updo",
+    subtitle: "Made for the biggest day.",
+    category: "bridal",
+    src: "/images/gallery/bridal-updo.webp",
   },
   {
-    t: "Sharp Fade + Beard Sculpt",
-    s: "Defined lines, zero guesswork.",
-    c: "beard",
-    k: "beard",
+    title: "Sharp Fade + Beard Sculpt",
+    subtitle: "Defined lines, zero guesswork.",
+    category: "beard",
+    src: "/images/gallery/fade-beard.webp",
   },
   {
-    t: "Caramel Balayage Layers",
-    s: "Sun-kissed colour, low upkeep.",
-    c: "women",
-    k: "long",
+    title: "Caramel Balayage Layers",
+    subtitle: "Sun-kissed colour, low upkeep.",
+    category: "women",
+    src: "/images/gallery/caramel-balayage.webp",
   },
   {
-    t: "Curly Taper Fade",
-    s: "Keep the curls, lose the bulk.",
-    c: "men",
-    k: "fade",
+    title: "Curly Taper Fade",
+    subtitle: "Keep the curls, lose the bulk.",
+    category: "men",
+    src: "/images/gallery/curly-taper.webp",
   },
   {
-    t: "Classic Beard Trim",
-    s: "Tidy edges, natural shape.",
-    c: "beard",
-    k: "beard",
+    title: "Classic Beard Trim",
+    subtitle: "Tidy edges, natural shape.",
+    category: "beard",
+    src: "/images/gallery/beard-trim.webp",
   },
   {
-    t: "Fade with Hair Design",
-    s: "A cut that carries a signature.",
-    c: "men",
-    k: "fade",
+    title: "Fade with Hair Design",
+    subtitle: "A cut that carries a signature.",
+    category: "men",
+    src: "/images/gallery/hair-design.webp",
   },
   {
-    t: "Low Bun Party Style",
-    s: "Elegant, secure, camera-ready.",
-    c: "bridal",
-    k: "updo",
+    title: "Low Bun Party Style",
+    subtitle: "Elegant, secure, camera-ready.",
+    category: "bridal",
+    src: "/images/gallery/low-bun.webp",
   },
   {
-    t: "Long Layers Blow-Dry",
-    s: "Glossy volume that lasts.",
-    c: "women",
-    k: "long",
+    title: "Long Layers Blow-Dry",
+    subtitle: "Glossy volume that lasts.",
+    category: "women",
+    src: "/images/gallery/long-layers.webp",
   },
   {
-    t: "Textured Crop",
-    s: "Easy to style every morning.",
-    c: "men",
-    k: "fade",
+    title: "Textured Crop",
+    subtitle: "Easy to style every morning.",
+    category: "men",
+    src: "/images/gallery/textured-crop.webp",
   },
   {
-    t: "Groom Beard Shaping",
-    s: "Wedding-day sharp.",
-    c: "beard",
-    k: "beard",
+    title: "Groom Beard Shaping",
+    subtitle: "Wedding-day sharp.",
+    category: "beard",
+    src: "/images/gallery/beard-shaping.webp",
   },
   {
-    t: "Braided Bridal Bun",
-    s: "Traditional detail, modern finish.",
-    c: "bridal",
-    k: "updo",
+    title: "Braided Bridal Bun",
+    subtitle: "Traditional detail, modern finish.",
+    category: "bridal",
+    src: "/images/gallery/braided-bun.webp",
   },
   {
-    t: "Shoulder-Length Bob",
-    s: "Clean, bold and effortless.",
-    c: "women",
-    k: "long",
+    title: "Shoulder-Length Bob",
+    subtitle: "Clean, bold and effortless.",
+    category: "women",
+    src: "/images/gallery/shoulder-bob.webp",
   },
   {
-    t: "Pompadour Fade",
-    s: "Volume on top, precision on the sides.",
-    c: "men",
-    k: "fade",
+    title: "Pompadour Fade",
+    subtitle: "Volume on top, precision on the sides.",
+    category: "men",
+    src: "/images/gallery/pompadour-fade.webp",
   },
   {
-    t: "Stubble + Line-Up",
-    s: "Short, sharp, sorted.",
-    c: "beard",
-    k: "beard",
+    title: "Stubble + Line-Up",
+    subtitle: "Short, sharp, sorted.",
+    category: "beard",
+    src: "/images/gallery/stubble-lineup.webp",
   },
 ];
 
-// Temporary SVG artwork
-function createArtwork(type, index) {
-  const skin = ["#b98466", "#c8946f", "#a8705a", "#d3a183"][index % 4];
-
-  const hair =
-    type === "long"
-      ? ["#4a2a1c", "#6b3b22", "#2d1b13"][index % 3]
-      : ["#1a1210", "#2a1a12", "#120d0c"][index % 3];
-
-  const cape = type === "updo" ? "#e8e0d2" : "#17130f";
-
-  const back =
-    type === "long"
-      ? `<path d="M112 240C100 120 150 80 200 80s100 40 88 160c-4 50 14 96 30 130H82c16-34 34-80 30-130z" fill="${hair}"/>`
-      : type === "updo"
-        ? `<circle cx="200" cy="108" r="44" fill="${hair}"/>`
-        : "";
-
-  const ears =
-    type === "long"
-      ? ""
-      : `<ellipse cx="129" cy="246" rx="9" ry="16" fill="${skin}"/>
-         <ellipse cx="271" cy="246" rx="9" ry="16" fill="${skin}"/>`;
-
-  const beard =
-    type === "beard"
-      ? `<path d="M128 252c4 58 34 94 72 94s68-36 72-94c-14 20-34 30-72 30s-58-10-72-30z" fill="${hair}"/>`
-      : "";
-
-  const top =
-    type === "long"
-      ? `<path d="M126 218c8-54 46-84 76-84 34 0 64 30 72 84-26-32-50-46-74-46s-50 14-74 46z" fill="${hair}"/>`
-      : type === "updo"
-        ? `<path d="M128 222c-2-62 30-94 72-94s74 32 72 94c-18-28-44-40-72-40s-54 12-72 40z" fill="${hair}"/>
-           <rect x="232" y="100" width="38" height="8" rx="4" fill="#e8c98f" transform="rotate(-24 250 104)"/>`
-        : `<path d="M124 226c-10-70 22-124 80-124s90 52 72 124c-6-32-22-54-76-54s-66 22-76 54z" fill="${hair}"/>`;
-
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440">
-      <defs>
-        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#3b2e27"/>
-          <stop offset="1" stop-color="#0d0b0a"/>
-        </linearGradient>
-      </defs>
-      <rect width="400" height="440" fill="url(#g)"/>
-      <circle cx="330" cy="70" r="46" fill="#ffd9a0" opacity=".15"/>
-      <circle cx="64" cy="120" r="28" fill="#ffd9a0" opacity=".1"/>
-      <path d="M30 440c10-70 70-96 170-96s160 26 170 96z" fill="${cape}"/>
-      ${back}
-      <path d="M168 296h64v62c-20 14-44 14-64 0z" fill="${skin}"/>
-      <ellipse cx="200" cy="242" rx="72" ry="88" fill="${skin}"/>
-      ${ears}${beard}${top}
-    </svg>`;
-
-  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
-}
-
-// Add images to gallery data
-const LOOKBOOK = LOOKS.map((look, index) => ({
-  ...look,
-  src: look.src || createArtwork(look.k, index),
-}));
-
-// Component
 export default function Lookbook() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -202,59 +131,49 @@ export default function Lookbook() {
   const openerRef = useRef(null);
   const touchStartX = useRef(null);
 
-  // Filter gallery
-  const filteredLooks = useMemo(() => {
-    return LOOKBOOK.filter(
-      (look) =>
-        activeCategory === "all" ||
-        look.c === activeCategory
-    );
-  }, [activeCategory]);
-
-  const currentLook = filteredLooks[activeIndex];
+  const filteredLooks = useMemo(
+    () =>
+      LOOKS.filter(
+        (look) =>
+          activeCategory === "all" ||
+          look.category === activeCategory
+      ),
+    [activeCategory]
+  );
 
   const visibleLooks = filteredLooks.slice(0, visibleCount);
+  const currentLook = filteredLooks[activeIndex];
 
-  // Category filter
-  function handleFilter(category) {
+  const handleFilter = (category) => {
     setActiveCategory(category);
     setVisibleCount(PAGE_SIZE);
     setActiveIndex(0);
-  }
+  };
 
-  // Load more
-  function handleLoadMore() {
-    setVisibleCount((previous) => previous + PAGE_SIZE);
-  }
-
-  // Open lightbox
-  function openLightbox(index, event) {
-    openerRef.current = event.currentTarget;
-    setActiveIndex(index);
-    setIsOpen(true);
-  }
-
-  // Close lightbox
-  function closeLightbox() {
-    setIsOpen(false);
-  }
-
-  // Next image
-  function showNext() {
+  const showNext = useCallback(() => {
     setActiveIndex((previous) =>
       (previous + 1) % filteredLooks.length
     );
-  }
+  }, [filteredLooks.length]);
 
-  // Previous image
-  function showPrevious() {
+  const showPrevious = useCallback(() => {
     setActiveIndex((previous) =>
       (previous - 1 + filteredLooks.length) %
       filteredLooks.length
     );
-  }
+  }, [filteredLooks.length]);
 
-  // Dialog integration
+  const openLightbox = (index, event) => {
+    openerRef.current = event.currentTarget;
+    setActiveIndex(index);
+    setIsOpen(true);
+  };
+
+  const closeLightbox = () => {
+    setIsOpen(false);
+  };
+
+  // Open and close the native dialog.
   useEffect(() => {
     const dialog = dialogRef.current;
 
@@ -267,36 +186,36 @@ export default function Lookbook() {
     }
   }, [isOpen]);
 
-  // Keyboard navigation
+  // Keyboard navigation.
   useEffect(() => {
     if (!isOpen) return;
 
-    function handleKeyDown(event) {
+    const handleKeyDown = (event) => {
       if (event.key === "ArrowRight") showNext();
       if (event.key === "ArrowLeft") showPrevious();
-    }
+    };
 
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen, filteredLooks.length]);
+  }, [isOpen, showNext, showPrevious]);
 
-  // Restore focus after closing
-  function handleDialogClose() {
+  // Restore focus after the dialog closes.
+  const handleDialogClose = () => {
     setIsOpen(false);
     openerRef.current?.focus();
-  }
+  };
 
-  // Mobile swipe
-  function handleTouchStart(event) {
+  // Mobile swipe navigation.
+  const handleTouchStart = (event) => {
     if (event.target.closest(".thumbs")) return;
 
     touchStartX.current = event.touches[0].clientX;
-  }
+  };
 
-  function handleTouchEnd(event) {
+  const handleTouchEnd = (event) => {
     if (touchStartX.current === null) return;
 
     const difference =
@@ -304,22 +223,17 @@ export default function Lookbook() {
 
     touchStartX.current = null;
 
-    if (Math.abs(difference) > 50) {
-        return difference < 0 ? showNext() : showPrevious();
-    }
-  }
+    if (Math.abs(difference) < 50) return;
 
-  // WhatsApp booking URL
-  const bookingLink = currentLook
-    ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-        `Hi G Cube Salon, I'd like to book this look: ${currentLook.t}`
-      )}`
-    : "#";
+    if (difference < 0) {
+      showNext();
+    } else {
+      showPrevious();
+    }
+  };
 
   return (
     <section className="gal" aria-labelledby="gal-t">
-
-      {/* Header */}
       <header className="head">
         <p className="section-eyebrow">The Lookbook</p>
 
@@ -328,57 +242,52 @@ export default function Lookbook() {
         </h2>
 
         <p className="lede">
-          A few of the looks we create every day at G Cube Salon.
-          Tap any look to see it up close, then book it on WhatsApp.
+          Explore styles and looks from G Cube Salon.
+          Tap any photo to view it up close.
         </p>
       </header>
 
-      {/* Filters */}
+      {/* Category filters */}
       <div className="filters" role="group" aria-label="Filter looks">
-        {Object.entries(CATEGORIES).map(
-          ([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              className="chip"
-              aria-pressed={activeCategory === key}
-              onClick={() => handleFilter(key)}
-            >
-              {label}
-            </button>
-          )
-        )}
+        {Object.entries(CATEGORIES).map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            className="chip"
+            aria-pressed={activeCategory === key}
+            onClick={() => handleFilter(key)}
+          >
+            {label}
+          </button>
+        ))}
       </div>
 
-      {/* Gallery */}
+      {/* Gallery photos */}
       <ul className="grid">
         {visibleLooks.map((look, index) => (
-          <li
-            key={look.t}
-            style={{ "--d": index % PAGE_SIZE }}
-          >
+          <li key={look.src} style={{ "--d": index % PAGE_SIZE }}>
             <button
               type="button"
               className="tile"
-              aria-label={`View ${look.t}`}
+              aria-label={`View ${look.title}`}
               onClick={(event) => openLightbox(index, event)}
             >
               <img
                 src={look.src}
-                alt={look.t}
+                alt={look.title}
                 loading="lazy"
               />
 
               <span className="cap">
-                <b>{look.t}</b>
-                <small>{CATEGORIES[look.c]}</small>
+                <b>{look.title}</b>
+                <small>{CATEGORIES[look.category]}</small>
               </span>
             </button>
           </li>
         ))}
       </ul>
 
-      {/* Load More */}
+      {/* Load more */}
       <div className="more">
         <p className="count" aria-live="polite">
           Showing {visibleLooks.length} of {filteredLooks.length} looks
@@ -388,26 +297,16 @@ export default function Lookbook() {
           <button
             type="button"
             className="btn-more"
-            onClick={handleLoadMore}
+            onClick={() =>
+              setVisibleCount((previous) => previous + PAGE_SIZE)
+            }
           >
             Load More
-
-            <svg
-              viewBox="0 0 24 24"
-              width="16"
-              height="16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <path d="m6 9 6 6 6-6" />
-            </svg>
           </button>
         )}
       </div>
 
-      {/* Lightbox */}
+      {/* Image lightbox */}
       <dialog
         ref={dialogRef}
         className="lookbook-dialog"
@@ -421,7 +320,6 @@ export default function Lookbook() {
       >
         {currentLook && (
           <>
-            {/* Image */}
             <div
               className="lb-media"
               onTouchStart={handleTouchStart}
@@ -429,54 +327,33 @@ export default function Lookbook() {
             >
               <img
                 src={currentLook.src}
-                alt={currentLook.t}
+                alt={currentLook.title}
               />
 
-              {/* Previous */}
               <button
                 className="nav prev"
                 type="button"
                 aria-label="Previous look"
                 onClick={showPrevious}
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <path d="m15 6-6 6 6 6" />
-                </svg>
+                ‹
               </button>
 
-              {/* Next */}
               <button
                 className="nav next"
                 type="button"
                 aria-label="Next look"
                 onClick={showNext}
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <path d="m9 6 6 6-6 6" />
-                </svg>
+                ›
               </button>
 
-              {/* Thumbnails */}
               <div className="thumbs">
                 {filteredLooks.map((look, index) => (
                   <button
-                    key={look.t}
+                    key={look.src}
                     type="button"
-                    aria-label={`Show ${look.t}`}
+                    aria-label={`Show ${look.title}`}
                     aria-current={activeIndex === index}
                     onClick={() => setActiveIndex(index)}
                   >
@@ -486,37 +363,16 @@ export default function Lookbook() {
               </div>
             </div>
 
-            {/* Details */}
             <div className="lb-info">
-              <h3 id="lb-t">{currentLook.t}</h3>
-
-              <p>{currentLook.s}</p>
-
+              <h3 id="lb-t">{currentLook.title}</h3>
+              <p>{currentLook.subtitle}</p>
               <hr />
 
-              <a
-                className="cta"
-                href={bookingLink}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                >
-                  <path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z" />
-                  <path d="M9 8.5c.3 2.7 2.8 5.2 5.5 5.5l1.3-1.3-2-1-.9.7c-.9-.4-1.9-1.4-2.3-2.3l.7-.9-1-2z" />
-                </svg>
-
-                Book this Look
+              <a className="cta" href={salon.phoneHref}>
+                Call to Book
               </a>
             </div>
 
-            {/* Close and counter */}
             <div className="lb-top">
               <span aria-live="polite">
                 {activeIndex + 1} / {filteredLooks.length}
@@ -528,16 +384,7 @@ export default function Lookbook() {
                 aria-label="Close"
                 onClick={closeLightbox}
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <path d="M6 6l12 12M18 6 6 18" />
-                </svg>
+                ×
               </button>
             </div>
           </>

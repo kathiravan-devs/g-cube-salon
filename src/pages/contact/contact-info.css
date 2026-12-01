@@ -1,17 +1,3 @@
-/* =========================================================
-   CONTACT INFO: details row, then map and shop photo
-
-   Needs from global.css:  --page-padding, --dark-2, --white, --text-muted,
-                           --text-subtle, --accent, --line, --line-strong, --whatsapp
-   Needs from buttons.css: .btn, .btn-primary-outline
-
-   Details layout:  phones   one column, hairlines between rows
-                    640px+   two by two
-                    1200px+  four columns with vertical dividers
-   ========================================================= */
-
-
-/* ---------- Details ---------- */
 
 .contact-facts {
     padding: clamp(16px, 3vw, 28px) var(--page-padding);

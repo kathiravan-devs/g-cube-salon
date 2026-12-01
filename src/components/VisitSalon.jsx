@@ -1,6 +1,6 @@
 
 import { MapPin, Clock, Phone, ExternalLink } from 'lucide-react';
-import { salon } from '../../data/salon';
+import { salon } from '../data/salon';
 import './visit-salon.css';
 
 function VisitSalon() {

@@ -6,7 +6,7 @@ import { AboutHero } from './AboutHero';
 import OurStory from './OurStory';
 import WhyChooseUs from './WhyChooseUs';
 import {Reviews} from '../../components/Reviews';
-import VisitSalon from './VisitSalon';
+import VisitSalon from '../../components/VisitSalon';
 import './about-page.css'
 
 export function AboutPage() {
