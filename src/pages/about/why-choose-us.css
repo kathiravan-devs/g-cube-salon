@@ -1,0 +1,246 @@
+
+/* ---------- Why Choose Us ---------- */
+
+.why-choose {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(3rem, 6vw, 5rem) var(--page-padding);
+    color: var(--white);
+    font-family: var(--font-body);
+
+    background: var(--dark-2);
+    border-top: 1px solid var(--line);
+}
+
+/* ---------- Main Layout ---------- */
+
+.why-choose__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    max-width: 78rem;
+    margin: 0 auto;
+}
+
+/* ---------- Left: Heading Block ---------- */
+
+.why-choose__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 0 0 1.25rem;
+
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+}
+
+.why-choose__eyebrow::after {
+    content: '';
+    width: 4.5rem;
+    height: 1px;
+    background: var(--gold);
+}
+
+.why-choose__title {
+    margin: 0 0 1.25rem;
+
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.08;
+}
+
+.why-choose__text {
+    max-width: 30rem;
+    margin: 0 0 2rem;
+
+    color: var(--text-muted);
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+    line-height: 1.8;
+}
+
+/* ---------- CTA Button ---------- */
+
+.why-choose__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.95rem 1.9rem;
+
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+
+    color: var(--white);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.why-choose__cta svg {
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+}
+
+.why-choose__cta:hover,
+.why-choose__cta:focus-visible {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--dark);
+}
+
+.why-choose__cta:hover svg,
+.why-choose__cta:focus-visible svg {
+    transform: translateX(4px);
+}
+
+.why-choose__cta:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+/* ---------- Right: Features ---------- */
+
+.why-choose__features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.why-choose__feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 0.25rem clamp(0.75rem, 2vw, 1.75rem);
+    text-align: center;
+}
+
+.why-choose__feature + .why-choose__feature {
+    border-left: 1px solid var(--line);
+}
+
+/* ---------- Feature Icons ---------- */
+
+.why-choose__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+
+    width: 5.5rem;
+    height: 5.5rem;
+    margin-bottom: 1.25rem;
+
+    border: 1px solid var(--dark-gold);
+    border-radius: 50%;
+
+    color: var(--gold);
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.why-choose__feature:hover .why-choose__icon {
+    background: rgba(201, 169, 110, 0.08);
+    border-color: var(--gold);
+    transform: translateY(-4px);
+}
+
+/* ---------- Feature Text ---------- */
+
+.why-choose__feature-title,
+.why-choose__feature-sub,
+.why-choose__feature-note {
+    margin: 0;
+    line-height: 1.45;
+}
+
+.why-choose__feature-title {
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.why-choose__feature-sub {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+.why-choose__feature-note {
+    max-width: 11rem;
+    margin-top: 0.15rem;
+
+    color: var(--text-subtle);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    text-wrap: balance;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 62rem) {
+    .why-choose__inner {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 40rem) {
+    .why-choose__features {
+        grid-template-columns: 1fr;
+    }
+
+    .why-choose__feature {
+        flex-direction: row;
+        align-items: center;
+        gap: 1.25rem;
+
+        padding: 1.25rem 0;
+        text-align: left;
+    }
+
+    .why-choose__feature + .why-choose__feature {
+        border-top: 1px solid var(--line);
+        border-left: 0;
+    }
+
+    .why-choose__icon {
+        width: 4rem;
+        height: 4rem;
+        margin: 0;
+    }
+
+    .why-choose__feature-note {
+        max-width: none;
+    }
+}
+
+/* ---------- Reduced Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .why-choose__cta,
+    .why-choose__cta svg,
+    .why-choose__icon {
+        transition: none;
+    }
+
+    .why-choose__feature:hover .why-choose__icon {
+        transform: none;
+    }
+}

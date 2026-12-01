@@ -7,7 +7,7 @@ import { OurServices } from "./ServiceCard";
 import { Stylist } from "./Stylist";
 import { GallerySection } from "./GallerySection";
 import { FollowUs } from "../../components/FollowUs";
-import { Reviews } from "./Reviews";
+import { Reviews } from "../../components/Reviews";
 import { BookingSection } from "../../components/BookingSection";
 import './home.css';
 

@@ -6,11 +6,13 @@
 .gal {
   max-width: 1240px;
   margin: 0 auto;
+  margin-bottom: 40px;
   padding: clamp(56px, 9vw, 112px) var(--page-padding);
   color: var(--white);
   background-color: var(--dark-2);
   font-family: var(--font-body);
   border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 /* buttons don't inherit the body font by default */

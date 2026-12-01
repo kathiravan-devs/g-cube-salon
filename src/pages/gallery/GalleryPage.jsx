@@ -4,6 +4,7 @@ import { GalleryHero } from './GalleryHero';
 import { Footer } from '../../components/Footer';
 import { TransformationSection } from './Transformation';
 import Lookbook from './LookBook';
+import {FollowUs} from '../../components/FollowUs'
 import './gallery-page.css';
 
 export function Gallery() {
@@ -13,6 +14,7 @@ export function Gallery() {
             <GalleryHero />
             <TransformationSection />
             <Lookbook />
+            <FollowUs />
             <Footer />
         </>
     );

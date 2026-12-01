@@ -1,0 +1,97 @@
+
+/* ---------- Stats Bar ---------- */
+
+.stats-bar {
+    color: var(--white);
+    font-family: var(--font-body);
+}
+
+/* ---------- Stats List ---------- */
+
+.stats-bar__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 43rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* ---------- Individual Stats ---------- */
+
+.stats-bar__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem clamp(0.5rem, 2vw, 1.5rem);
+    text-align: center;
+}
+
+/* Vertical Divider */
+
+.stats-bar__item + .stats-bar__item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    background: var(--line);
+}
+
+/* ---------- Stat Value ---------- */
+
+.stats-bar__value {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    font-weight: 600;
+    font-variant-numeric: lining-nums;
+    line-height: 1;
+}
+
+/* ---------- Star Icon ---------- */
+
+.stats-bar__star {
+    flex-shrink: 0;
+    color: var(--gold);
+}
+
+/* ---------- Stat Label ---------- */
+
+.stats-bar__label {
+    color: var(--text-subtle);
+    font-family: var(--font-body);
+    font-size: clamp(0.8rem, 1.1vw, 0.95rem);
+    font-weight: 400;
+    line-height: 1.5;
+    white-space: pre-line;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 480px) {
+    .stats-bar__item {
+        padding: 0.5rem 0.35rem;
+        gap: 0.4rem;
+    }
+
+    .stats-bar__value {
+        font-size: clamp(1.7rem, 7vw, 2.2rem);
+    }
+
+    .stats-bar__star {
+        width: 17px;
+        height: 17px;
+    }
+
+    .stats-bar__label {
+        font-size: 0.72rem;
+    }
+}

@@ -1,6 +1,6 @@
 import { FaQuoteLeft, FaStar } from 'react-icons/fa'
 import { ArrowRight } from 'lucide-react'
-import { reviews } from './../../data/reviews'
+import { reviews } from './../data/reviews'
 import './reviews.css'
 
 // Fill these in from the Google Maps listing before deploying.

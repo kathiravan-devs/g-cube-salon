@@ -1,0 +1,302 @@
+
+/* ---------- Visit Salon Section ---------- */
+
+.visit-section {
+    width: 100%;
+    padding: 45px var(--page-padding);
+    background: var(--dark-2);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+    font-family: var(--font-body);
+    border-top: 1px solid var(--line);
+}
+
+.visit-container {
+    max-width: 1450px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 0.85fr 1.5fr 0.85fr;
+    align-items: center;
+    gap: 40px;
+}
+
+/* ---------- Heading ---------- */
+
+.visit-heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.visit-heading span {
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    white-space: nowrap;
+}
+
+.visit-heading div {
+    width: 65px;
+    height: 1px;
+    background: var(--gold);
+}
+
+/* ---------- Salon Information ---------- */
+
+.visit-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.visit-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.visit-detail:last-child {
+    margin-bottom: 0;
+}
+
+.visit-icon {
+    width: 23px;
+    height: 23px;
+    color: var(--gold);
+    flex-shrink: 0;
+    stroke-width: 1.7;
+}
+
+.visit-detail h3 {
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 5px;
+}
+
+.visit-detail p {
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.visit-detail .visit-note {
+    color: var(--text-subtle);
+    font-size: 12px;
+}
+
+/* ---------- Google Maps ---------- */
+
+.visit-map {
+    height: 175px;
+    width: 100%;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--dark-gold);
+}
+
+.visit-map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+/* Map External Link */
+
+.map-open-link {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 8px 11px;
+    border-radius: 5px;
+
+    background: var(--dark-2);
+    color: var(--gold);
+
+    font-size: 10px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    text-decoration: none;
+
+    opacity: 0;
+    transition:
+        opacity 0.3s ease,
+        color 0.3s ease;
+}
+
+.visit-map:hover .map-open-link,
+.map-open-link:focus-visible {
+    opacity: 1;
+}
+
+.map-open-link:hover {
+    color: var(--white);
+}
+
+.map-open-link:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+    opacity: 1;
+}
+
+/* ---------- Call Button ---------- */
+
+.visit-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.call-button {
+    width: 100%;
+    min-height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    border: 1.5px solid var(--white);
+    border-radius: 50px;
+
+    color: var(--white);
+    background: transparent;
+
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.call-button:hover {
+    background: var(--white);
+    color: var(--dark);
+    box-shadow: 0 0 20px rgba(201, 169, 110, 0.2);
+}
+
+.call-button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1000px) {
+    .visit-container {
+        grid-template-columns: 1fr 1.2fr;
+        gap: 30px;
+    }
+
+    .visit-actions {
+        grid-column: 1 / -1;
+    }
+
+    .visit-actions .call-button {
+        max-width: 350px;
+    }
+
+    .visit-map {
+        height: 190px;
+    }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 600px) {
+    .visit-section {
+        padding: 50px var(--page-padding);
+    }
+
+    .visit-container {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .visit-info {
+        width: 100%;
+    }
+
+    .visit-heading {
+        margin-bottom: 22px;
+    }
+
+    .visit-heading span {
+        font-size: 10px;
+        letter-spacing: 3.5px;
+    }
+
+    .visit-detail {
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .visit-detail p,
+    .visit-detail h3 {
+        font-size: 13px;
+    }
+
+    .visit-map {
+        height: 220px;
+        width: 100%;
+    }
+
+    .map-open-link {
+        opacity: 1;
+    }
+
+    .visit-actions {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    .visit-actions .call-button {
+        max-width: none;
+        min-height: 53px;
+    }
+}
+
+/* ---------- Small Mobile ---------- */
+
+@media (max-width: 380px) {
+    .visit-section {
+        padding: 40px var(--page-padding);
+    }
+
+    .visit-map {
+        height: 190px;
+    }
+
+    .visit-heading span {
+        letter-spacing: 2.5px;
+    }
+}
+
+/* ---------- Reduced Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .call-button,
+    .map-open-link {
+        transition: none;
+    }
+}
