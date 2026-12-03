@@ -45,7 +45,6 @@ export function OurServices({categories, services ,loading, error}) {
     if(loading) return(<h1>Loading...</h1>);
     if(error) return(<h1>{error}</h1>);
 
-    console.log(services);
     
 
   return (

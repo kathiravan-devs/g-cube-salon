@@ -7,16 +7,16 @@ import VisitSalon from '../../components/VisitSalon'
 import { Footer } from "../../components/Footer";
 import './contact-page.css';
 
-export function ContactPage({categories}) {
+export function ContactPage({categories, salonData}) {
     return (
         <>
-            <Header />
-            <ContactHero />
-            <ContactInfo />
+            <Header salonData={salonData}/>
+            <ContactHero salonData={salonData} />
+            <ContactInfo salonData={salonData}  />
             <GoodToKnow />
-            <FollowUs />
-            <VisitSalon />
-            <Footer  categories = {categories} />
+            <FollowUs salonData={salonData}/>
+            <VisitSalon salonData={salonData} />
+            <Footer  categories = {categories} salonData={salonData}/>
         </>
     );
 }

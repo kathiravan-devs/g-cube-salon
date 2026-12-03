@@ -1,9 +1,13 @@
 
 import { MapPin, Clock, Phone, ExternalLink } from 'lucide-react';
-import { salon } from '../data/salon';
+import { formatTime } from '../data/utils/formatTime';
 import './visit-salon.css';
 
-function VisitSalon() {
+function VisitSalon( {salonData}) {
+
+  const openingTime = formatTime(salonData?.openingTime);
+  const closingTime = formatTime(salonData?.closingTime);
+
   return (
     <section className="visit-section" aria-labelledby="visit-title">
       <div className="visit-container">
@@ -20,9 +24,9 @@ function VisitSalon() {
 
             <div>
               <h3>Our Location</h3>
-              <p>{salon.address}</p>
-              {salon.landmark && (
-                <p className="visit-note">Near {salon.landmark}</p>
+              <p>{salonData?.address}</p>
+              {salonData?.landmark && (
+                <p className="visit-note">Near {salonData?.landmark}</p>
               )}
             </div>
           </div>
@@ -32,8 +36,8 @@ function VisitSalon() {
 
             <div>
               <h3>Opening Hours</h3>
-              <p>{salon.hours}</p>
-              <p className="visit-note">({salon.hoursNote})</p>
+              <p>{openingTime + ' - ' +closingTime}</p>
+              <p className="visit-note">({salonData?.hoursNote})</p>
             </div>
           </div>
         </div>
@@ -41,15 +45,15 @@ function VisitSalon() {
         {/* Google Maps */}
         <div className="visit-map">
           <iframe
-            title={`${salon.name} location on Google Maps`}
-            src={salon.mapEmbedUrl}
+            title={`${salonData?.name} location on Google Maps`}
+            src={salonData?.mapEmbedUrl}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen
           />
 
           <a
-            href={salon.mapsUrl}
+            href={salonData?.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="map-open-link"
@@ -61,7 +65,7 @@ function VisitSalon() {
 
         {/* Contact CTA */}
         <div className="visit-actions">
-          <a href={salon.phoneHref} className="call-button">
+          <a href={salonData?.phoneHref} className="call-button">
             <Phone size={20} aria-hidden="true" />
             <span>Call Now</span>
           </a>

@@ -64,6 +64,8 @@ body {
     letter-spacing: 5px;
 
     white-space: nowrap;
+
+    text-transform: uppercase;
 }
 
 

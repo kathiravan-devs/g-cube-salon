@@ -1,5 +1,7 @@
 import { Clock, ExternalLink, MapPin, Phone } from "lucide-react";
-import { salon } from "../../data/salon";
+
+import { formatTime } from "../../data/utils/formatTime";
+
 import "./contact-info.css";
 
 // The shop-front photo is optional: the tile appears only while this file exists.
@@ -11,21 +13,28 @@ const shopPhotos = import.meta.glob("../../assets/g-cube-store.{png,jpg,jpeg,web
 });
 const shopPhoto = Object.values(shopPhotos)[0];
 
-// Each fact: { id, label, value, note?, href?, Icon } (Icon is a component)
+
+
+export function ContactInfo({salonData}) {
+
+    const openingTime = formatTime(salonData?.openingTime);
+    const closingTime = formatTime(salonData?.closingTime);
+
+
+    // Each fact: { id, label, value, note?, href?, Icon } (Icon is a component)
 const facts = [
-    { id: "phone", label: "Phone", value: salon.phone, note: "Tap to call", href: salon.phoneHref, Icon: Phone },
+    { id: "phone", label: "Phone", value: salonData?.phone, note: "Tap to call", href: salonData?.phoneHref, Icon: Phone },
     {
         id: "address",
         label: "Address",
-        value: salon.address,
-        note: salon.landmark ? `Near ${salon.landmark}` : undefined,
-        href: salon.mapsUrl,
+        value: salonData?.address,
+        note: salonData?.landmark ? `Near ${salonData?.landmark}` : undefined,
+        href: salonData?.mapsUrl,
         Icon: MapPin,
     },
-    { id: "hours", label: "Hours", value: salon.hours, note: salon.hoursNote || undefined, Icon: Clock },
-];
+    { id: "hours", label: "Hours", value: `${openingTime} - ${closingTime}`, note: salonData?.hoursNote || undefined, Icon: Clock },
+    ];
 
-export function ContactInfo() {
     return (
         <>
             <section className="contact-facts" aria-labelledby="contact-facts-title">
@@ -77,10 +86,10 @@ export function ContactInfo() {
                 <div className={`contact-place-grid${shopPhoto ? " contact-place-grid--photo" : ""}`}>
                     <div className="contact-place-map">
                         <div className="contact-place-frame">
-                            {salon.mapEmbedUrl ? (
+                            {salonData?.mapEmbedUrl ? (
                                 <iframe
-                                    src={salon.mapEmbedUrl}
-                                    title={`Map showing ${salon.name}`}
+                                    src={salonData?.mapEmbedUrl}
+                                    title={`Map showing ${salonData?.name}`}
                                     loading="lazy"
                                     referrerPolicy="no-referrer-when-downgrade"
                                     allowFullScreen
@@ -88,7 +97,7 @@ export function ContactInfo() {
                             ) : (
                                 <div className="contact-place-empty">
                                     <MapPin aria-hidden="true" />
-                                    <p>{salon.address}</p>
+                                    <p>{salonData?.address}</p>
                                 </div>
                             )}
                         </div>
@@ -97,11 +106,11 @@ export function ContactInfo() {
                             and Google logo in the corners */}
                         <div className="contact-place-bar">
                             <p className="contact-place-caption">
-                                {salon.name}, {salon.locality}
+                                {salonData?.name}, {salonData?.locality}
                             </p>
                             <a
                                 className="btn btn-primary-outline"
-                                href={salon.mapsUrl}
+                                href={salonData?.mapsUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
@@ -115,7 +124,7 @@ export function ContactInfo() {
                         <figure className="contact-place-photo">
                             <img
                                 src={shopPhoto}
-                                alt={`Front of ${salon.name}`}
+                                alt={`Front of ${salonData?.name}`}
                                 loading="lazy"
                                 decoding="async"
                             />

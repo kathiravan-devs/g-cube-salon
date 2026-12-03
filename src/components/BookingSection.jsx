@@ -3,7 +3,7 @@ import { Phone, CalendarDays, ArrowRight } from 'lucide-react';
 import { salon } from '../data/salon';
 import './booking-section.css';
 
-export function BookingSection() {
+export function BookingSection({salonData}) {
     return (
         <div className="booking-container">
             <section className="booking-section" aria-labelledby="booking-heading">
@@ -12,7 +12,7 @@ export function BookingSection() {
                     <p className="booking-description">Call us to discuss your service and find a suitable time.</p>
                 </div>
                 <div className="booking-actions">
-                    <a href={salon.phoneHref} className="booking-phone btn btn-primary-outline" aria-label={`Call G Cube Salon at ${salon.phone}`}>
+                    <a href={salonData?.phoneHref} className="booking-phone btn btn-primary-outline" aria-label={`Call G Cube Salon at ${salonData?.phone}`}>
                         <Phone size={18} aria-hidden="true" />
                         <span>Call to Book</span>
                     </a>

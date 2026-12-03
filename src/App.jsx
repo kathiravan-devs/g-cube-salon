@@ -16,6 +16,7 @@ function App() {
 
   const [categories, setCategories] = useState([]);
   const [services, setServices] = useState([]);
+  const [salonData, setSalonData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -65,6 +66,23 @@ function App() {
     getAllServices();
   },[]);
 
+
+  useEffect(() => {
+    async function getSalonDetails() {
+      try {
+        const response = await axios.get("http://localhost:8080/api/v1/salon");
+
+        setSalonData(response.data);
+
+      } catch(error) {
+        console.log(error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    getSalonDetails();
+  }, []);
   
   
   return (
@@ -72,12 +90,12 @@ function App() {
       <ScrollToTop />
 
       <Routes>
-        <Route index element={<Home categories = {categories} services={services} loading={loading} error ={error} />} />
-        <Route path="services" element={<Services categories = {categories} services={services} loading={loading} error ={error} />} />
-        <Route path="contact" element={<ContactPage  categories = {categories}  />} />
-        <Route path="booking" element={<BookingUnavailable  categories = {categories}  />} />
-        <Route path="gallery" element={<Gallery  categories = {categories} />} />
-        <Route path="about" element={<AboutPage categories = {categories}  />} />
+        <Route index element={<Home categories = {categories} services={services} salonData={salonData} loading={loading} error ={error} />} />
+        <Route path="services" element={<Services categories = {categories} services={services} salonData={salonData} loading={loading} error ={error} />} />
+        <Route path="contact" element={<ContactPage  categories = {categories}  salonData={salonData} />} />
+        <Route path="booking" element={<BookingUnavailable  categories = {categories} salonData={salonData} />} />
+        <Route path="gallery" element={<Gallery  categories = {categories} salonData={salonData} />} />
+        <Route path="about" element={<AboutPage categories = {categories} salonData={salonData} />} />
       </Routes>
     </>
   );

@@ -9,16 +9,16 @@ import {Reviews} from '../../components/Reviews';
 import VisitSalon from '../../components/VisitSalon';
 import './about-page.css'
 
-export function AboutPage({categories}) {
+export function AboutPage({categories,salonData}) {
     return(
         <>
-            <Header />
+            <Header salonData={salonData} />
             <AboutHero />
             <OurStory />
             <WhyChooseUs />
             <Reviews />
-            <VisitSalon />
-            <Footer  categories = {categories} />
+            <VisitSalon salonData={salonData}  />
+            <Footer  categories = {categories} salonData={salonData}/>
         </>
     );
 }

@@ -7,15 +7,15 @@ import Lookbook from './LookBook';
 import {FollowUs} from '../../components/FollowUs'
 import './gallery-page.css';
 
-export function Gallery({categories}) {
+export function Gallery({categories, salonData}) {
     return(
         <>
-            <Header />
+            <Header salonData={salonData} />
             <GalleryHero />
             <TransformationSection />
             <Lookbook />
-            <FollowUs />
-            <Footer  categories = {categories} />
+            <FollowUs salonData={salonData} />
+            <Footer  categories = {categories} salonData={salonData} />
         </>
     );
 }

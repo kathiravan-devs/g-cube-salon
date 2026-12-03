@@ -5,10 +5,10 @@ import { Footer } from "../../components/Footer";
 import { salon } from "../../data/salon";
 import "./booking-unavailable.css";
 
-export function BookingUnavailable({categories}) {
+export function BookingUnavailable({categories, salonData}) {
     return (
         <>
-            <Header />
+            <Header salonData={salonData} />
             <main className="booking-unavailable">
                 <div className="booking-unavailable__content">
                     <span className="booking-unavailable__icon"><CalendarDays aria-hidden="true" /></span>
@@ -23,7 +23,7 @@ export function BookingUnavailable({categories}) {
                     <Link className="booking-unavailable__back" to="/services">Visit Services</Link>
                 </div>
             </main>
-            <Footer  categories = {categories}  />
+            <Footer  categories = {categories}  salonData={salonData}/>
         </>
     );
 }

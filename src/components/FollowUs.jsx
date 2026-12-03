@@ -2,8 +2,8 @@
 import { ArrowRight } from "lucide-react";
 import "./follow-us.css";
 
-export function FollowUs() {
-  const instagramUrl = "https://www.instagram.com/your-account/";
+export function FollowUs({salonData}) {
+  const instagramUrl = salonData?.instagramUrl;
 
   return (
     <section

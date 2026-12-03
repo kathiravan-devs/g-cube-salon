@@ -1,18 +1,19 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { salon } from "../data/salon";
 import { Phone, CalendarDays, Menu, X } from "lucide-react";
 import './header.css'
 
-export function Header() {
+export function Header({salonData}) {
     const [menuOpen, setMenuOpen] = useState(false);
     const closeMenu = () => setMenuOpen(false);
+
+
     return (
         <header className="site-header">
             <div className="header-brand">
                 <Link to="/" className="brand-link" onClick={closeMenu}>
                     <img src="/logo/logo.png" alt="G Cube Salon logo" className="brand-logo" />
-                    <span className="brand-name">G CUBE SALON</span>
+                    <span className="brand-name">{salonData?.name}</span>
                 </Link>
             </div>
             <nav id="main-nav" className={`main-nav ${menuOpen ? "open" : ""}`}>
@@ -23,7 +24,7 @@ export function Header() {
                 <NavLink to="/contact" className="nav-link" onClick={closeMenu}>Contact</NavLink>
             </nav>
             <div className="header-actions">
-                <a href={salon.phoneHref} className="phone-button" aria-label={`Call G Cube Salon at ${salon.phone}`}>
+                <a href={salonData?.phoneHref} className="phone-button" aria-label={`Call G Cube Salon at ${salonData?.phone}`}>
                     <Phone /><span>Call to Book</span>
                 </a>
                 <Link to="/booking" className="appointment-button" onClick={closeMenu}>

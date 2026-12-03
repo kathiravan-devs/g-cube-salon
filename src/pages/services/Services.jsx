@@ -12,12 +12,12 @@ import { BookingSection } from "../../components/BookingSection";
 import "../../styles/buttons.css";
 import "./services.css";
 
-export function Services({categories, services, loading, error}) {
+export function Services({categories, services, salonData, loading, error}) {
   const [gender, setGender] = useState("men");
 
   return (
     <>
-      <Header />
+      <Header salonData={salonData}/>
 
       <main>
 
@@ -34,9 +34,9 @@ export function Services({categories, services, loading, error}) {
         
       </main>
 
-      <BookingSection />
+      <BookingSection salonData={salonData} />
 
-      <Footer categories={categories}/>
+      <Footer categories={categories} salonData={salonData}/>
     </>
   );
 }
