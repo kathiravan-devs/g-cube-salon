@@ -12,7 +12,7 @@ import { BookingSection } from "../../components/BookingSection";
 import "../../styles/buttons.css";
 import "./services.css";
 
-export function Services() {
+export function Services({categories, services, loading, error}) {
   const [gender, setGender] = useState("men");
 
   return (
@@ -26,13 +26,17 @@ export function Services() {
         <ServicesBrowser
           audience={gender}
           onAudienceChange={setGender}
+          categories={categories}
+          services={services} 
+          loading={loading} 
+          error={error}
         />
         
       </main>
 
       <BookingSection />
 
-      <Footer />
+      <Footer categories={categories}/>
     </>
   );
 }

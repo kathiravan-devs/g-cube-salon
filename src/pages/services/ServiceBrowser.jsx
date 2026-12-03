@@ -1,10 +1,12 @@
 import { useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { categories, services, formatPrice } from "../../data/services";
+import { formatPrice } from "../../data/services";
 import { salon } from "../../data/salon";
 import "./service-browser.css";
 
 function ServiceRow({ service }) {
+
+    if(service.length == 0) return (<h1>Loading...</h1>);
 
     return (
         <li className="service-row">
@@ -42,6 +44,10 @@ function ServiceRow({ service }) {
 export function ServicesBrowser({
     audience,
     onAudienceChange,
+    categories, 
+    services, 
+    loading, 
+    error
 }) {
     const [activeCategory, setActiveCategory] = useState("all");
 
@@ -61,7 +67,7 @@ export function ServicesBrowser({
         () =>
             categories.filter((category) =>
                 audienceServices.some(
-                    (service) => service.categoryId === category.id,
+                    (service) => service.categorySlug === category.slug,
                 ),
             ),
         [audienceServices],
@@ -74,12 +80,12 @@ export function ServicesBrowser({
                 .filter(
                     (category) =>
                         activeCategory === "all" ||
-                        category.id === activeCategory,
+                        category.slug === activeCategory,
                 )
                 .map((category) => ({
                     category,
                     items: audienceServices.filter(
-                        (service) => service.categoryId === category.id,
+                        (service) => service.categorySlug === category.slug,
                     ),
                 })),
         [visibleCategories, audienceServices, activeCategory],
@@ -89,6 +95,10 @@ export function ServicesBrowser({
         onAudienceChange(nextAudience);
         setActiveCategory("all");
     }
+
+
+    if(loading) return (<h1>Loading...</h1>);
+    if(error) return(<h1>{error}</h1>)
 
     return (
         <section
@@ -146,12 +156,12 @@ export function ServicesBrowser({
                             type="button"
                             key={category.id}
                             className={
-                                activeCategory === category.id
+                                activeCategory === category.slug
                                     ? "is-active"
                                     : ""
                             }
-                            aria-pressed={activeCategory === category.id}
-                            onClick={() => setActiveCategory(category.id)}
+                            aria-pressed={activeCategory === category.slug}
+                            onClick={() => setActiveCategory(category.slug)}
                         >
                             {category.title}
                         </button>

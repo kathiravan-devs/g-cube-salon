@@ -1,4 +1,4 @@
-import { useState } from "react";
+import {  useState } from "react";
 import {
   Scissors,
   Palette,
@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import {
-  categories,
   getPriceLabel,
   getServices,
 } from "../../data/services";
@@ -25,7 +24,7 @@ const categoryIcons = {
   colouring: Palette,
   "hair-treatments": Droplets,
   "styling-treatments": Wind,
-  "facial&bleach": Flower2,
+  "facial-bleach": Flower2,
   "skin-treatments": ScanFace,
 };
 
@@ -33,18 +32,24 @@ const tabs = [
   { id: "men", label: "Men" },
   { id: "women", label: "Women" },
 ];
-categories.forEach((c) =>
-  console.log(c.id, "men:", getServices(c.id, "men").length, "women:", getServices(c.id, "women").length)
-);
-export function OurServices() {
+
+export function OurServices({categories, services ,loading, error}) {
   const [audience, setAudience] = useState("men");
+
 
   // Skip categories with nothing for the selected audience
   const cards = categories
-    .map((category) => ({ category, items: getServices(category.id, audience) }))
+    .map((category) => ({ category, items: getServices(category.slug, services, audience) }))
     .filter(({ items }) => items.length > 0);
 
+    if(loading) return(<h1>Loading...</h1>);
+    if(error) return(<h1>{error}</h1>);
+
+    console.log(services);
+    
+
   return (
+
     <section
       className="service-section"
       id="services"
@@ -74,7 +79,7 @@ export function OurServices() {
       {/* role="list" keeps list semantics in Safari when list-style is none */}
       <ul className="service-grid" role="list">
         {cards.map(({ category, items }) => {
-          const Icon = categoryIcons[category.id] ?? Star;
+          const Icon = categoryIcons[category.slug] ?? Star;
 
           return (
             <li key={category.id} className="service-card">
@@ -87,14 +92,14 @@ export function OurServices() {
 
                 <h3 className="service-card-title">
                   <Link
-                    to={`/services?audience=${audience}&category=${category.id}`}
+                    to={`/services?audience=${audience}&category=${category.slug}`}
                     className="service-card-link"
                   >
                     {category.title}
                   </Link>
                 </h3>
 
-                <p className="service-card-summary">{category.summary[audience]}</p>
+                <p className="service-card-summary">{audience=='men'?category.summaryMen:category.summaryWomen}</p>
 
                 <p className="service-card-price">
                   {getPriceLabel(items)}

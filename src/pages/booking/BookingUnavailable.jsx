@@ -5,7 +5,7 @@ import { Footer } from "../../components/Footer";
 import { salon } from "../../data/salon";
 import "./booking-unavailable.css";
 
-export function BookingUnavailable() {
+export function BookingUnavailable({categories}) {
     return (
         <>
             <Header />
@@ -20,9 +20,10 @@ export function BookingUnavailable() {
                     </a>
                     <p className="booking-unavailable__phone">{salon.phone}</p>
                     <Link className="booking-unavailable__back" to="/">Back to Home</Link>
+                    <Link className="booking-unavailable__back" to="/services">Visit Services</Link>
                 </div>
             </main>
-            <Footer />
+            <Footer  categories = {categories}  />
         </>
     );
 }

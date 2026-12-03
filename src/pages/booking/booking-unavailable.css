@@ -17,4 +17,4 @@
 .booking-unavailable h1 { margin: 12px 0; font-family: var(--font-heading); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 500; }
 .booking-unavailable__content > p:not(.booking-unavailable__eyebrow) { color: var(--text-subtle); line-height: 1.7; margin: 0 auto 26px; }
 .booking-unavailable__phone { margin: 12px 0 !important; color: var(--white) !important; }
-.booking-unavailable__back { display: inline-block; margin-top: 14px; color: var(--white); text-underline-offset: 4px; }
+.booking-unavailable__back { display: block; margin-top: 14px; color: var(--white); text-underline-offset: 4px; }

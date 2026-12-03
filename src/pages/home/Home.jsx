@@ -12,20 +12,20 @@ import { BookingSection } from "../../components/BookingSection";
 import './home.css';
 
 
-export function Home() {
+export function Home({categories, services, loading, error}) {
 
     return (
         <>
             <Header />
             <Hero />
             <InfoStrip />
-            <OurServices />
+            <OurServices categories={categories} services={services} loading={loading} error={error} />
             <Stylist />
             <GallerySection />
             <FollowUs />
             <Reviews />
             <BookingSection />
-            <Footer />
+            <Footer  categories = {categories} />
         </>
     );
 

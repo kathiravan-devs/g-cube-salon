@@ -7,7 +7,7 @@ import Lookbook from './LookBook';
 import {FollowUs} from '../../components/FollowUs'
 import './gallery-page.css';
 
-export function Gallery() {
+export function Gallery({categories}) {
     return(
         <>
             <Header />
@@ -15,7 +15,7 @@ export function Gallery() {
             <TransformationSection />
             <Lookbook />
             <FollowUs />
-            <Footer />
+            <Footer  categories = {categories} />
         </>
     );
 }

@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { Phone, MapPin, Clock } from "lucide-react";
 import { FaInstagram, FaFacebook } from "react-icons/fa";
-import { categories } from "../data/services";
 import { salon } from "../data/salon";
 import logo from "/logo/logo.png"; // same file the Header uses
 import "./footer.css";
@@ -24,7 +23,7 @@ const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURICom
     salon.address
 )}`;
 
-export function Footer() {
+export function Footer({categories}) {
     return (
         <footer className="site-footer">
             <div className="footer-main">

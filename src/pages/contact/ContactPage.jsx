@@ -7,7 +7,7 @@ import VisitSalon from '../../components/VisitSalon'
 import { Footer } from "../../components/Footer";
 import './contact-page.css';
 
-export function ContactPage() {
+export function ContactPage({categories}) {
     return (
         <>
             <Header />
@@ -16,7 +16,7 @@ export function ContactPage() {
             <GoodToKnow />
             <FollowUs />
             <VisitSalon />
-            <Footer />
+            <Footer  categories = {categories} />
         </>
     );
 }

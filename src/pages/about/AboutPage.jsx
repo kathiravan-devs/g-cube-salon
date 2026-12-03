@@ -9,7 +9,7 @@ import {Reviews} from '../../components/Reviews';
 import VisitSalon from '../../components/VisitSalon';
 import './about-page.css'
 
-export function AboutPage() {
+export function AboutPage({categories}) {
     return(
         <>
             <Header />
@@ -18,7 +18,7 @@ export function AboutPage() {
             <WhyChooseUs />
             <Reviews />
             <VisitSalon />
-            <Footer />
+            <Footer  categories = {categories} />
         </>
     );
 }
