@@ -13,8 +13,8 @@ import { Link } from "react-router-dom";
 import {
   getPriceLabel,
   getServices,
-} from "../../data/services";
-import "../../styles/buttons.css"
+} from "../../../data/services";
+import "../../../styles/buttons.css"
 import "./service-card.css";
 
 

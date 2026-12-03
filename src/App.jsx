@@ -3,12 +3,12 @@ import { useEffect, useState } from 'react';
 import { Routes, Route } from 'react-router';
 import axios from 'axios';
 
-import { Home } from './pages/home/Home';
-import { Services } from './pages/services/Services';
-import { ContactPage } from './pages/contact/ContactPage';
-import { Gallery } from './pages/gallery/GalleryPage';
-import { AboutPage } from './pages/about/AboutPage';
-import { BookingUnavailable } from './pages/booking/BookingUnavailable';
+import { Home } from './pages/public/home/Home';
+import { Services } from './pages/public/services/Services';
+import { ContactPage } from './pages/public/contact/ContactPage';
+import { Gallery } from './pages/public/gallery/GalleryPage';
+import { AboutPage } from './pages/public/about/AboutPage';
+import { BookingUnavailable } from './pages/public/booking/BookingUnavailable';
 
 import ScrollToTop from './components/ScrollToTop';
 

@@ -1,10 +1,10 @@
 
-import { Header } from '../../components/Header';
+import { Header } from '../../../components/Header';
 import { GalleryHero } from './GalleryHero';
-import { Footer } from '../../components/Footer';
+import { Footer } from '../../../components/Footer';
 import { TransformationSection } from './Transformation';
 import Lookbook from './LookBook';
-import {FollowUs} from '../../components/FollowUs'
+import {FollowUs} from '../../../components/FollowUs'
 import './gallery-page.css';
 
 export function Gallery({categories, salonData}) {
@@ -13,7 +13,7 @@ export function Gallery({categories, salonData}) {
             <Header salonData={salonData} />
             <GalleryHero />
             <TransformationSection />
-            <Lookbook />
+            <Lookbook salonData={salonData} />
             <FollowUs salonData={salonData} />
             <Footer  categories = {categories} salonData={salonData} />
         </>

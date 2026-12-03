@@ -1,7 +1,7 @@
 
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { images } from '../../data/gallery';
+import { images } from '../../../data/gallery';
 import './gallery-section.css';
 
 export function GallerySection() {

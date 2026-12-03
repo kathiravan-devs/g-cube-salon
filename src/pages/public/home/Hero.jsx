@@ -1,8 +1,8 @@
 import { MapPin, Phone, Scissors, CalendarDays } from "lucide-react";
 import { Link } from "react-router-dom";
-import { salon } from "../../data/salon";
+import { salon } from "../../../data/salon";
 import "./hero.css";
-import "../../styles/buttons.css";
+import "../../../styles/buttons.css";
 
 export function Hero() {
     return (

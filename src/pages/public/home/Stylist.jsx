@@ -1,7 +1,7 @@
 
 import { Phone } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
-import { salon, whatsappLink } from '../../data/salon';
+import { salon, whatsappLink, } from '../../../data/salon';
 import './stylist.css';
 
 export function Stylist() {

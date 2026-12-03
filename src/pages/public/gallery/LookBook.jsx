@@ -7,7 +7,6 @@ import {
   useState,
 } from "react";
 
-import { salon } from "../../data/salon";
 import "./look-book.css";
 
 const PAGE_SIZE = 8;
@@ -121,7 +120,7 @@ const LOOKS = [
   },
 ];
 
-export default function Lookbook() {
+export default function Lookbook({salonData}) {
   const [activeCategory, setActiveCategory] = useState("all");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -368,7 +367,7 @@ export default function Lookbook() {
               <p>{currentLook.subtitle}</p>
               <hr />
 
-              <a className="cta" href={salon.phoneHref}>
+              <a className="cta" href={salonData?.phoneHref}>
                 Call to Book
               </a>
             </div>

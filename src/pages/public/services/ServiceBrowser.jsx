@@ -1,10 +1,9 @@
 import { useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { formatPrice } from "../../data/services";
-import { salon } from "../../data/salon";
+import { formatPrice } from "../../../data/services";
 import "./service-browser.css";
 
-function ServiceRow({ service }) {
+function ServiceRow({ service, salonData }) {
 
     if(service.length == 0) return (<h1>Loading...</h1>);
 
@@ -30,7 +29,7 @@ function ServiceRow({ service }) {
             </p>
 
             <a
-                href={salon.phoneHref}
+                href={salonData?.phoneHref}
                 className="service-row__book"
                 aria-label={`Call to enquire about ${service.name}`}
             >
@@ -46,6 +45,7 @@ export function ServicesBrowser({
     onAudienceChange,
     categories, 
     services, 
+    salonData,
     loading, 
     error
 }) {
@@ -186,6 +186,7 @@ export function ServicesBrowser({
                                         <ServiceRow
                                             key={service.id}
                                             service={service}
+                                            salonData={salonData}
                                         />
                                     ))}
                                 </ul>

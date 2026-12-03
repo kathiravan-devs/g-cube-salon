@@ -1,6 +1,6 @@
 import { Clock, ExternalLink, MapPin, Phone } from "lucide-react";
 
-import { formatTime } from "../../data/utils/formatTime";
+import { formatTime } from "../../../data/utils/formatTime";
 
 import "./contact-info.css";
 

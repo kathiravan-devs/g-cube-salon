@@ -1,15 +1,15 @@
 
 import { useState } from "react";
 
-import { Header } from "../../components/Header";
-import { Footer } from "../../components/Footer";
+import { Header } from "../../../components/Header";
+import { Footer } from "../../../components/Footer";
 
 import { ServiceHero } from "./ServiceHero";
 import { ServicesBrowser } from "./ServiceBrowser";
 
-import { BookingSection } from "../../components/BookingSection";
+import { BookingSection } from "../../../components/BookingSection";
 
-import "../../styles/buttons.css";
+import "../../../styles/buttons.css";
 import "./services.css";
 
 export function Services({categories, services, salonData, loading, error}) {
@@ -28,6 +28,7 @@ export function Services({categories, services, salonData, loading, error}) {
           onAudienceChange={setGender}
           categories={categories}
           services={services} 
+          salonData={salonData}
           loading={loading} 
           error={error}
         />

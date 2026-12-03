@@ -1,7 +1,6 @@
 import { Phone, MapPin, Clock } from "lucide-react";
-import { salon } from "../../data/salon";
 
-import { formatTime } from "../../data/utils/formatTime";
+import { formatTime } from "../../../data/utils/formatTime";
 
 import "./info-strip.css";
 
@@ -16,7 +15,7 @@ export function InfoStrip({salonData}) {
                 <a href={salonData?.phoneHref} className="info-item">
                     <Phone aria-hidden="true" />
                     <div className="info-text">
-                        <span className="info-title">{salon.phone}</span>
+                        <span className="info-title">{salonData?.phone}</span>
                         <span className="info-subtitle">Tap to call</span>
                     </div>
                 </a>
