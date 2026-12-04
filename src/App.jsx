@@ -46,10 +46,7 @@ function App() {
           }
         />
         <Route path="/contact" element={<ContactPage {...publicPageProps} />} />
-        <Route
-          path="/booking"
-          element={<BookingUnavailable {...publicPageProps} />}
-        />
+        <Route path="/booking" element={<BookingUnavailable {...publicPageProps} />} />
         <Route path="/gallery" element={<Gallery {...publicPageProps} />} />
         <Route path="/about" element={<AboutPage {...publicPageProps} />} />
         <Route
