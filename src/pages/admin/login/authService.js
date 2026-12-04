@@ -3,7 +3,7 @@
 // If your API is different, change LOGIN_URL and the response names
 // inside loginAdmin(). The login page itself does not need changes.
 // -----------------------------------------------------------------
-const LOGIN_URL = '/api/admin/login'; // POST { email, password, remember } -> { token }
+const LOGIN_URL = 'http://localhost:8080/login'; // POST { email, password, remember } -> { token }
 const TOKEN_KEY = 'gcube_admin_token';
 const EMAIL_KEY = 'gcube_admin_email';
 
@@ -25,25 +25,44 @@ function messageFor(status) {
   return 'Could not sign in. Try again.';
 }
 
+
 export async function loginAdmin({ email, password, remember }) {
   let response;
+
+  const userName = "Bravo";
+
   try {
     response = await fetch(LOGIN_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ email, password, remember }),
-      // If your backend sets a login cookie on another origin, add: credentials: 'include'
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'text/plain, application/json'
+      },
+      body: JSON.stringify({ userName, password })
     });
   } catch {
-    throw new AuthError('Cannot reach the server. Check your internet connection and try again.');
+    throw new AuthError(
+      'Cannot reach the server. Check your connection and try again.'
+    );
   }
 
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new AuthError(messageFor(response.status), response.status);
+  const token = await response.text();
 
-  saveSession(data.token ?? data.accessToken, email, remember);
-  return data;
+  if (!response.ok) {
+    throw new AuthError(messageFor(response.status), response.status);
+  }
+
+  if (!token || !token.trim()) {
+    throw new AuthError('Login succeeded, but the server did not return a token.');
+  }
+
+  console.log(token)
+
+  saveSession(token.trim(), email, remember);
+
+  return { token: token.trim() };
 }
+
 
 // Remember me ON  -> token stays after the browser closes (localStorage) and the email is saved.
 // Remember me OFF -> token is removed when the tab closes (sessionStorage).
