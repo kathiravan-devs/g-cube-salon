@@ -176,12 +176,12 @@ body {
 
 /* Appointment */
 
-.appointment-button {
+.admin-login-button {
     height: 40px;
 
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 5px;
 
     padding: 0 20px;
 
@@ -203,11 +203,11 @@ body {
         transform 0.2s ease;
 }
 
-.appointment-button svg {
+.admin-login-button svg {
     width: 24px;
     stroke-width: 2.3;
 }
-.appointment-button:hover {
+.admin-login-button:hover {
     background: var(--accent-hover);
     transform: translateY(-1px);
 }
@@ -346,17 +346,17 @@ body {
         letter-spacing: 3px;
     }
 
-    .appointment-button {
+    .admin-login-button {
         width: 40px;
         padding: 0;
         justify-content: center;
     }
 
-    .appointment-button span {
+    .admin-login-button span {
         display: none;
     }
 
-    .appointment-button svg {
+    .admin-login-button svg {
         width: 22px;
     }
 

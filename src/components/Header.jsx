@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Phone, CalendarDays, Menu, X } from "lucide-react";
+import { Phone, LogIn, Menu, X } from "lucide-react";
 import './header.css'
 
 export function Header({salonData}) {
@@ -27,8 +27,8 @@ export function Header({salonData}) {
                 <a href={salonData?.phoneHref} className="phone-button" aria-label={`Call G Cube Salon at ${salonData?.phone}`}>
                     <Phone /><span>Call to Book</span>
                 </a>
-                <Link to="/booking" className="appointment-button" onClick={closeMenu}>
-                    <CalendarDays /><span>Book Appointment</span>
+                <Link to="/admin/login" className="admin-login-button" onClick={closeMenu}>
+                    <span>Admin Login</span><LogIn />
                 </Link>
                 <button className="menu-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen((open) => !open)}>
                     {menuOpen ? <X /> : <Menu />}

@@ -10,7 +10,10 @@ import { Gallery } from './pages/public/gallery/GalleryPage';
 import { AboutPage } from './pages/public/about/AboutPage';
 import { BookingUnavailable } from './pages/public/booking/BookingUnavailable';
 
+import AdminLongin from './pages/admin/login/AdminLogin'
+
 import ScrollToTop from './components/ScrollToTop';
+import { PublicLogin } from './pages/admin/login/PublicLogin';
 
 function App() {
 
@@ -96,6 +99,8 @@ function App() {
         <Route path="booking" element={<BookingUnavailable  categories = {categories} salonData={salonData} />} />
         <Route path="gallery" element={<Gallery  categories = {categories} salonData={salonData} />} />
         <Route path="about" element={<AboutPage categories = {categories} salonData={salonData} />} />
+        <Route path="admin/login" element={<AdminLongin salonData={salonData} />} />
+        <Route path="login/public" element={<PublicLogin salonData={salonData} />} />
       </Routes>
     </>
   );

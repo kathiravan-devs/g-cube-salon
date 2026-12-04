@@ -1,0 +1,932 @@
+
+/* =========================================
+   G CUBE SALON — ADMIN LOGIN
+   Theme: White + Dark + Gold
+   Fonts: Cormorant Garamond + Montserrat
+========================================= */
+
+/* ---------- Component variables ---------- */
+
+.gc-login {
+  --gc-bg: var(--dark);
+  --gc-surface: var(--dark-2);
+
+  --gc-white: var(--white);
+  --gc-muted: var(--text-muted);
+  --gc-subtle: var(--text-subtle);
+
+  --gc-gold: var(--gold);
+  --gc-dark-gold: var(--dark-gold);
+
+  --gc-line: var(--line);
+  --gc-line-strong: var(--line-strong);
+
+  --gc-danger: #ff9b92;
+
+  --gc-serif: var(--font-heading);
+  --gc-sans: var(--font-body);
+
+  --gc-field-h: 3.875rem;
+  --gc-button-h: 3.5rem;
+
+  --gc-hero-image: url('/images/salon-interior.png');
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  background: var(--gc-bg);
+  color: var(--gc-white);
+
+  font-family: var(--gc-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.gc-login *,
+.gc-login *::before,
+.gc-login *::after {
+  box-sizing: border-box;
+}
+
+.gc-login h1,
+.gc-login h2,
+.gc-login p {
+  margin: 0;
+}
+
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.gc-login__main {
+  flex: 1;
+
+  display: grid;
+  grid-template-columns: 54fr 46fr;
+}
+
+.gc-login__main > * {
+  min-width: 0;
+}
+
+
+/* =========================================
+   LEFT SECTION — BRAND + SALON PHOTO
+========================================= */
+
+.gc-hero {
+  display: flex;
+  align-items: center;
+
+  padding: 3rem clamp(1.5rem, 6.5vw, 6rem);
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(var(--dark-rgb), 0.97) 0%,
+      rgba(var(--dark-rgb), 0.90) 36%,
+      rgba(var(--dark-rgb), 0.40) 72%,
+      rgba(var(--dark-rgb), 0.15) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(var(--dark-rgb), 0.80) 0%,
+      transparent 40%
+    ),
+    var(--gc-hero-image) 70% center / cover no-repeat,
+    radial-gradient(
+      ellipse at 78% 30%,
+      rgba(201, 169, 110, 0.20),
+      transparent 55%
+    ),
+    var(--gc-bg);
+}
+
+.gc-hero__content {
+  width: min(100%, 29rem);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+}
+
+
+/* ---------- Brand mark ---------- */
+
+.gc-mark {
+  display: block;
+  height: auto;
+}
+
+.gc-mark--letter {
+  font-family: var(--gc-serif);
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  color: var(--gc-gold);
+}
+
+.gc-hero__mark {
+  width: clamp(6.5rem, 12vw, 13rem);
+  margin-bottom: 1rem;
+}
+
+.gc-hero__mark.gc-mark--letter {
+  font-size: clamp(5.5rem, 10vw, 11rem);
+}
+
+
+/* ---------- Brand name ---------- */
+
+.gc-wordmark {
+  font-family: var(--gc-serif);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+
+  text-transform: uppercase;
+  color: var(--gc-white);
+}
+
+.gc-wordmark--hero {
+  font-size: clamp(1.75rem, 2.9vw, 3.1rem);
+}
+
+
+/* ---------- Tagline ---------- */
+
+.gc-tagline {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  margin-top: 0.9rem;
+
+  font-size: clamp(0.6875rem, 0.95vw, 1rem);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+
+  text-transform: uppercase;
+  color: var(--gc-gold);
+}
+
+.gc-tagline::before,
+.gc-tagline::after {
+  content: '';
+
+  width: clamp(1.25rem, 2.7vw, 3rem);
+  height: 1px;
+
+  background: var(--gc-gold);
+  opacity: 0.8;
+}
+
+
+/* ---------- Hero heading ---------- */
+
+.gc-hero__title {
+  margin-top: clamp(2.25rem, 5.5vh, 4.5rem);
+
+  font-family: var(--gc-serif);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 3.4vw, 3.6rem);
+  line-height: 1.1;
+
+  color: var(--gc-white);
+}
+
+.gc-hero__title span {
+  color: var(--gc-gold);
+}
+
+.gc-hero__text {
+  margin-top: 1rem;
+
+  font-size: clamp(0.95rem, 1.3vw, 1.4rem);
+  font-weight: 300;
+  line-height: 1.5;
+
+  color: var(--gc-muted);
+}
+
+
+/* =========================================
+   RIGHT SECTION — LOGIN PANEL
+========================================= */
+
+.gc-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 2.5rem 1.5rem;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      #181818 0%,
+      var(--gc-bg) 68%
+    );
+}
+
+
+/* =========================================
+   LOGIN CARD
+========================================= */
+
+.gc-card {
+  width: min(100%, clamp(22rem, 33vw, 34.5rem));
+
+  padding: 2rem clamp(1.5rem, 2.55vw, 2.65rem) 1.75rem;
+
+  background: var(--gc-surface);
+
+  border: 1px solid var(--gc-dark-gold);
+  border-radius: 1.875rem;
+
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.55),
+    0 0 50px rgba(201, 169, 110, 0.04);
+}
+
+
+/* ---------- Card brand ---------- */
+
+.gc-card__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gc-card__mark {
+  width: 6.5rem;
+}
+
+.gc-card__mark.gc-mark--letter {
+  font-size: 5rem;
+}
+
+.gc-wordmark--card {
+  margin-top: 0.5rem;
+  font-size: 1.75rem;
+}
+
+.gc-card__rule {
+  width: 9.5rem;
+  height: 1px;
+
+  margin-top: 0.75rem;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gc-gold),
+    transparent
+  );
+}
+
+
+/* ---------- Card heading ---------- */
+
+.gc-card__title {
+  margin-top: 1.5rem;
+
+  text-align: center;
+
+  font-family: var(--gc-serif);
+  font-weight: 700;
+  font-size: 2.375rem;
+  line-height: 1.1;
+
+  color: var(--gc-gold);
+}
+
+.gc-card__subtitle {
+  margin-top: 0.6rem;
+
+  text-align: center;
+
+  font-size: 1rem;
+  line-height: 1.4;
+
+  color: var(--gc-subtle);
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.gc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  margin-top: 2.25rem;
+}
+
+
+/* =========================================
+   INPUT FIELDS
+========================================= */
+
+.gc-field {
+  display: flex;
+  align-items: center;
+
+  gap: clamp(0.875rem, 2.2vw, 2.2rem);
+
+  height: var(--gc-field-h);
+  padding: 0 1.25rem 0 1.5rem;
+
+  background: var(--gc-bg);
+
+  border: 1px solid var(--gc-line);
+  border-radius: 0.75rem;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+/* Focus */
+
+.gc-field:focus-within {
+  border-color: var(--gc-white);
+
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.12);
+}
+
+
+/* Invalid */
+
+.gc-field.is-invalid {
+  border-color: var(--gc-danger);
+}
+
+.gc-field.is-invalid:focus-within {
+  box-shadow:
+    0 0 0 3px rgba(255, 155, 146, 0.18);
+}
+
+
+/* ---------- Input icon ---------- */
+
+.gc-field__icon {
+  display: grid;
+  flex: none;
+
+  color: var(--gc-white);
+}
+
+
+/* ---------- Input element ---------- */
+
+.gc-field__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+
+  padding: 0;
+
+  border: 0;
+  outline: 0;
+
+  background: transparent;
+  color: var(--gc-white);
+
+  font: 400 1.0625rem/1 var(--gc-sans);
+}
+
+.gc-field__input::placeholder {
+  color: var(--gc-subtle);
+}
+
+
+/* Browser autofill */
+
+.gc-field__input:-webkit-autofill {
+  -webkit-text-fill-color: var(--gc-white);
+  caret-color: var(--gc-white);
+
+  box-shadow:
+    0 0 0 100px var(--gc-bg) inset;
+}
+
+
+/* ---------- Password visibility toggle ---------- */
+
+.gc-field__toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+
+  width: 2.5rem;
+  height: 2.5rem;
+
+  margin-right: -0.5rem;
+  padding: 0;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--gc-subtle);
+
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+.gc-field__toggle:hover {
+  color: var(--gc-gold);
+}
+
+
+/* ---------- Field validation message ---------- */
+
+.gc-field__error {
+  margin-top: 0.5rem;
+  padding-left: 0.25rem;
+
+  font-size: 0.8125rem;
+  line-height: 1.4;
+
+  color: var(--gc-danger);
+}
+
+
+/* ---------- API error alert ---------- */
+
+.gc-alert {
+  padding: 0.8rem 1rem;
+
+  border: 1px solid rgba(255, 155, 146, 0.45);
+  border-radius: 0.75rem;
+
+  background: rgba(255, 155, 146, 0.08);
+
+  font-size: 0.875rem;
+  line-height: 1.45;
+
+  color: #ffc2bc;
+}
+
+
+/* =========================================
+   FORM OPTIONS
+========================================= */
+
+.gc-form__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+
+/* =========================================
+   REMEMBER ME CHECKBOX
+========================================= */
+
+.gc-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  font-size: 1rem;
+
+  color: var(--gc-muted);
+
+  cursor: pointer;
+  user-select: none;
+}
+
+.gc-check input {
+  appearance: none;
+  -webkit-appearance: none;
+
+  display: grid;
+  place-content: center;
+
+  width: 1.5rem;
+  height: 1.5rem;
+
+  margin: 0;
+
+  border: 1px solid var(--gc-line-strong);
+  border-radius: 0.3125rem;
+
+  background: var(--gc-bg);
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.gc-check input::after {
+  content: '';
+
+  width: 0.35rem;
+  height: 0.7rem;
+
+  border: solid var(--gc-bg);
+  border-width: 0 2.5px 2.5px 0;
+
+  transform: translateY(-1px) rotate(45deg) scale(0);
+
+  transition: transform 0.12s ease;
+}
+
+.gc-check input:checked {
+  background: var(--gc-white);
+  border-color: var(--gc-white);
+}
+
+.gc-check input:checked::after {
+  transform: translateY(-1px) rotate(45deg) scale(1);
+}
+
+
+/* =========================================
+   LINKS
+========================================= */
+
+.gc-link {
+  font-size: 1rem;
+  font-weight: 500;
+
+  color: var(--gc-da);
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+.gc-link:hover {
+  color: var(--gc-dark-gold);
+
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.gc-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+
+  width: 100%;
+  height: var(--gc-button-h);
+
+  border-radius: 0.75rem;
+
+  background-color: var(--gc-gold);
+  border:1px solid var(--gc-gold);
+
+  font: 600 1.125rem/1 var(--gc-sans);
+
+  text-decoration: none;
+  cursor: pointer;
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.2s ease;
+}
+
+.gc-btn svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.gc-btn:hover:not(:disabled) {
+  opacity: 0.8;
+}
+
+.gc-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.gc-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+
+/* ---------- Secondary button: OUTLINE ---------- */
+
+.gc-btn--outline {
+  height: 3.375rem;
+
+  border: 1px solid var(--gc-line-strong);
+
+  background: transparent;
+  color: var(--gc-white);
+
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.gc-btn--outline:hover {
+  background: rgba(255, 255, 255, 0.08);
+
+  border-color: var(--gc-gold);
+  color: var(--gc-white);
+}
+
+
+/* =========================================
+   LOADING SPINNER
+========================================= */
+
+.gc-spinner {
+  width: 1.125rem;
+  height: 1.125rem;
+
+  border: 2px solid rgba(8, 8, 8, 0.25);
+  border-top-color: var(--gc-bg);
+
+  border-radius: 50%;
+
+  animation: gc-spin 0.7s linear infinite;
+}
+
+@keyframes gc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.gc-divider {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+
+  margin: 1.25rem 0;
+
+  font-size: 0.9375rem;
+
+  color: var(--gc-subtle);
+}
+
+.gc-divider::before,
+.gc-divider::after {
+  content: '';
+
+  flex: 1;
+  height: 1px;
+
+  background: var(--gc-line);
+}
+
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+
+.gc-login a:focus-visible,
+.gc-login button:focus-visible,
+.gc-check input:focus-visible {
+  outline: 2px solid var(--gc-gold);
+  outline-offset: 3px;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.gc-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  padding: 1.25rem clamp(1.25rem, 2.2vw, 2.25rem);
+
+  border-top: 1px solid var(--gc-line);
+
+  background: var(--gc-surface);
+
+  font-size: 0.9375rem;
+
+  color: var(--gc-subtle);
+}
+
+.gc-footer__icon {
+  width: 1.75rem;
+  height: 1.75rem;
+
+  color: var(--gc-gold);
+}
+
+.gc-footer__brand {
+  color: var(--gc-white);
+}
+
+
+/* =========================================
+   RESPONSIVE — SHORT LAPTOP SCREENS
+========================================= */
+
+@media (min-width: 900px) and (max-height: 820px) {
+
+  .gc-login {
+    --gc-field-h: 3.375rem;
+    --gc-button-h: 3.125rem;
+  }
+
+  .gc-panel {
+    padding-block: 1.25rem;
+  }
+
+  .gc-card {
+    padding-top: 1.5rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .gc-card__mark {
+    width: 5rem;
+  }
+
+  .gc-card__mark.gc-mark--letter {
+    font-size: 4rem;
+  }
+
+  .gc-card__title {
+    margin-top: 1rem;
+    font-size: 2.125rem;
+  }
+
+  .gc-form {
+    gap: 1.125rem;
+    margin-top: 1.5rem;
+  }
+
+  .gc-divider {
+    margin-block: 1rem;
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE — TABLET AND MOBILE
+========================================= */
+
+@media (max-width: 899px) {
+
+  .gc-login__main {
+    grid-template-columns: 1fr;
+  }
+
+  /* Photo banner */
+
+  .gc-hero {
+    justify-content: center;
+
+    min-height: 13rem;
+
+    padding: 2.5rem 1.5rem;
+
+    background:
+      linear-gradient(
+        180deg,
+        rgba(var(--dark-rgb), 0.55) 0%,
+        rgba(var(--dark-rgb), 0.92) 100%
+      ),
+      var(--gc-hero-image) center / cover no-repeat,
+      radial-gradient(
+        ellipse at 50% 0%,
+        rgba(201, 169, 110, 0.20),
+        transparent 60%
+      ),
+      var(--gc-bg);
+  }
+
+  /* Card already contains the brand */
+
+  .gc-hero__mark,
+  .gc-wordmark--hero {
+    display: none;
+  }
+
+  .gc-tagline {
+    margin-top: 0;
+
+    font-size: 0.75rem;
+  }
+
+  .gc-hero__title {
+    margin-top: 1.25rem;
+
+    font-size: 2.5rem;
+  }
+
+  .gc-hero__text {
+    font-size: 1rem;
+  }
+
+  /* Login panel */
+
+  .gc-panel {
+    padding: 2rem 1rem 2.5rem;
+  }
+
+  .gc-card {
+    width: min(100%, 34.5rem);
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE — SMALL PHONES
+========================================= */
+
+@media (max-width: 479px) {
+
+  .gc-login {
+    --gc-field-h: 3.5rem;
+    --gc-button-h: 3.25rem;
+  }
+
+  .gc-hero {
+    min-height: 11rem;
+
+    padding: 2rem 1.25rem;
+  }
+
+  .gc-hero__title {
+    font-size: 2rem;
+  }
+
+  .gc-card {
+    padding: 1.75rem 1.25rem 1.5rem;
+
+    border-radius: 1.5rem;
+  }
+
+  .gc-wordmark--card {
+    font-size: 1.5rem;
+  }
+
+  .gc-card__title {
+    font-size: 2rem;
+  }
+
+  .gc-field {
+    padding: 0 1rem;
+  }
+
+  .gc-form__row {
+    gap: 0.75rem;
+  }
+
+  .gc-check {
+    font-size: 0.875rem;
+  }
+
+  .gc-link {
+    font-size: 0.875rem;
+  }
+
+  .gc-footer {
+    padding: 1rem 1.25rem;
+  }
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .gc-login *,
+  .gc-login *::before,
+  .gc-login *::after {
+    transition: none !important;
+  }
+
+  .gc-spinner {
+    animation-duration: 2s;
+  }
+}
