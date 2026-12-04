@@ -56,7 +56,6 @@ export async function loginAdmin({ email, password, remember }) {
     throw new AuthError('Login succeeded, but the server did not return a token.');
   }
 
-  console.log(token)
 
   saveSession(token.trim(), email, remember);
 
