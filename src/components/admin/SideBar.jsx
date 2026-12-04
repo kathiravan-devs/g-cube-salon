@@ -113,7 +113,7 @@ function Sidebar({
             className="sidebar-logo"
           />
 
-          <h1 className="brand-name">G CUBE</h1>
+          <h1 className="brand-name__sidebar">G CUBE</h1>
           <p className="brand-subtitle">SALON</p>
           <span className="brand-caption">MANAGEMENT</span>
 

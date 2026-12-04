@@ -53,8 +53,8 @@
   margin-bottom: 8px;
 }
 
-.brand-name {
-  color: var(--gold-light);
+.brand-name__sidebar{
+    color: var(--gold-light);
   font-family: 'Cormorant Garamond', serif;
   font-size: 32px;
   font-weight: 500;
@@ -327,7 +327,7 @@
     width: 85vw;
   }
 
-  .brand-name {
+  .brand-name__sidebar {
     font-size: 29px;
   }
 
