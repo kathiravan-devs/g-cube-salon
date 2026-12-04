@@ -5,8 +5,6 @@ import "./service-browser.css";
 
 function ServiceRow({ service, salonData }) {
 
-    if(service.length == 0) return (<h1>Loading...</h1>);
-
     return (
         <li className="service-row">
             <div className="service-row__info">
@@ -59,7 +57,7 @@ export function ServicesBrowser({
                     service.audience === audience ||
                     service.audience === "all",
             ),
-        [audience],
+        [services, audience],
     );
 
     // Categories that have at least one service for this audience (the tabs)
