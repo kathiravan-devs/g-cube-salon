@@ -21,7 +21,7 @@ export function FollowUs({salonData}) {
             rel="noopener noreferrer"
             aria-label="Follow G Cube Salon on Instagram (opens in a new tab)"
           >
-            <img src="./instagram.png" width="26px" alt="insta-logo" aria-hidden="true" />
+            <img src="/instagram.png" width="26px" alt="insta-logo" aria-hidden="true" />
             <span>Follow on Instagram</span>
             <ArrowRight aria-hidden="true" />
           </a>
