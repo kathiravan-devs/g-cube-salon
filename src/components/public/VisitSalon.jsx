@@ -1,6 +1,6 @@
 import { MapPin, Clock, Phone, ExternalLink } from 'lucide-react';
 import { formatTime } from '../../data/utils/formatTime';
-import './visit-salon.css';
+import '../visit-salon.css';
 
 function VisitSalon({salonData}) {
   const openingTime = formatTime(salonData?.openingTime);
