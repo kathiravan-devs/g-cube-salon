@@ -1,5 +1,5 @@
 /* Dashboard-specific styles only. Avoid global main selectors. */
-.admin-layout__content > main {
+.admin-layout__content main {
   width: 100%;
   min-width: 0;
   margin: 0;
