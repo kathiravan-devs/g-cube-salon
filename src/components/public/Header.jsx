@@ -1,12 +1,11 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Phone, LogIn, Menu, X } from "lucide-react";
-import './header.css'
+import '../header.css';
 
 export function Header({salonData}) {
     const [menuOpen, setMenuOpen] = useState(false);
     const closeMenu = () => setMenuOpen(false);
-
 
     return (
         <header className="site-header">
