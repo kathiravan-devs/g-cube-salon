@@ -2,6 +2,8 @@ import { Outlet } from "react-router-dom";
 import Sidebar from "../components/admin/Sidebar";
 import AdminHeader from "../components/admin/AdminHeader";
 
+import './AdminLayout.css'
+
 export function AdminLayout() {
   return (
     <div className="admin-layout">

@@ -1,0 +1,22 @@
+main {
+    margin: 10px 10px 0px 140px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 768px) {
+    main {
+        margin: 10px;
+    }
+}
