@@ -54,8 +54,8 @@ export function ServicesBrowser({
         () =>
             services.filter(
                 (service) =>
-                    service.audience === audience ||
-                    service.audience === "all",
+                    (service.audience).toLowerCase() === audience ||
+                    service.audience.toLowerCase() === "all",
             ),
         [services, audience],
     );

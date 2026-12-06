@@ -142,7 +142,7 @@ export function getServices(categoryId, services , audience) {
     return services.filter(
         (s) =>
             s.categorySlug === categoryId &&
-            (s.audience === audience || s.audience === "all"),
+            ((s.audience).toLowerCase() === audience || (s.audience).toLowerCase() === "all"),
     );
 }
 

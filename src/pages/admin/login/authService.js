@@ -3,7 +3,7 @@
 // If your API is different, change LOGIN_URL and the response names
 // inside loginAdmin(). The login page itself does not need changes.
 // -----------------------------------------------------------------
-const LOGIN_URL = 'http://localhost:8080/login'; // POST { email, password, remember } -> { token }
+const LOGIN_URL = 'http://localhost:8080/api/v1/auth/login'; // POST { email, password, remember } -> { token }
 const TOKEN_KEY = 'gcube_admin_token';
 const EMAIL_KEY = 'gcube_admin_email';
 
@@ -29,8 +29,6 @@ function messageFor(status) {
 export async function loginAdmin({ email, password, remember }) {
   let response;
 
-  const userName = "Bravo";
-
   try {
     response = await fetch(LOGIN_URL, {
       method: 'POST',
@@ -38,7 +36,7 @@ export async function loginAdmin({ email, password, remember }) {
         'Content-Type': 'application/json',
         Accept: 'text/plain, application/json'
       },
-      body: JSON.stringify({ userName, password })
+      body: JSON.stringify({ email, password })
     });
   } catch {
     throw new AuthError(
@@ -47,6 +45,8 @@ export async function loginAdmin({ email, password, remember }) {
   }
 
   const token = await response.text();
+
+  console.log(token)
 
   if (!response.ok) {
     throw new AuthError(messageFor(response.status), response.status);
