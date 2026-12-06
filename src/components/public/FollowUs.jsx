@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import "./follow-us.css";
+import "../follow-us.css";
 
 export function FollowUs({salonData}) {
   const instagramUrl = salonData?.instagramUrl;
