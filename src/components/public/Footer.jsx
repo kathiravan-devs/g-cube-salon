@@ -3,7 +3,7 @@ import { Phone, MapPin, Clock } from "lucide-react";
 import { FaInstagram } from "react-icons/fa";
 import { formatTime } from "../../data/utils/formatTime";
 import logo from "/logo/logo.png";
-import "./footer.css";
+import "../footer.css";
 
 const quickLinks = [
     { label: "Home", to: "/" },
