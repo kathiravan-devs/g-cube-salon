@@ -1,0 +1,214 @@
+/* The panel is a "container": the table reflows based on the PANEL's width,
+   not the screen's. The sidebar takes 260px, so a wide screen can still leave
+   this panel narrow. */
+.recent-enquiries {
+  container: recent-enquiries / inline-size;
+}
+
+.recent-enquiries .admin-panel__title {
+  font-size: clamp(1.5rem, 2.4vw, 1.85rem);
+}
+
+/* "View all" */
+.recent-enquiries__view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  color: #d6a354;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  border: 1px solid #d6a354;
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+}
+
+.recent-enquiries__view-all svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.recent-enquiries__view-all:hover {
+  background: rgba(214, 163, 84, 0.12);
+}
+
+.recent-enquiries__view-all:focus-visible {
+  outline: 2px solid #d6a354;
+  outline-offset: 3px;
+}
+
+/* Safety net: if the table is ever wider than the panel, scroll inside it
+   instead of stretching the whole page. */
+.recent-enquiries__scroll {
+  overflow-x: auto;
+}
+
+.recent-enquiries__table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #cfc8ba;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.recent-enquiries__table th,
+.recent-enquiries__table td {
+  padding: 0.85rem 0.75rem;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(244, 238, 227, 0.08);
+}
+
+.recent-enquiries__table thead th {
+  color: #d6a354;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-top: 1px solid rgba(244, 238, 227, 0.08);
+}
+
+.recent-enquiries__person {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.recent-enquiries__avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: #171717;
+  font-size: 0.9rem;
+  font-weight: 700;
+  background: #e8e2d6;
+  border-radius: 50%;
+}
+
+.recent-enquiries__name {
+  color: #f4eee3;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.recent-enquiries__date {
+  white-space: nowrap;
+}
+
+.recent-enquiries__empty {
+  margin: 0;
+  padding: 2rem 1rem;
+  color: #a8a194;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.85rem;
+  text-align: center;
+  border-top: 1px solid rgba(244, 238, 227, 0.08);
+}
+
+/* Status badges: the text label always says the status, colour is a bonus. */
+.enquiry-status {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+
+.enquiry-status--new {
+  color: #1a1408;
+  background: #d6a354;
+  border-color: #d6a354;
+}
+
+.enquiry-status--follow-up {
+  color: #e6b866;
+  background: rgba(214, 163, 84, 0.1);
+  border-color: #d6a354;
+}
+
+.enquiry-status--contacted {
+  color: #7fe0cb;
+  background: rgba(63, 184, 160, 0.12);
+  border-color: rgba(63, 184, 160, 0.7);
+}
+
+.enquiry-status--completed {
+  color: #86dc8f;
+  background: rgba(76, 175, 80, 0.12);
+  border-color: rgba(76, 175, 80, 0.7);
+}
+
+.enquiry-status--neutral {
+  color: #cfc8ba;
+  background: rgba(244, 238, 227, 0.06);
+  border-color: rgba(244, 238, 227, 0.25);
+}
+
+/* Narrow panel: each table row becomes a small card.
+     [avatar + name ......... status]
+     [service ............... date  ]
+   The header row stays in the DOM (visually hidden) for screen readers. */
+@container recent-enquiries (max-width: 32rem) {
+  .recent-enquiries__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .recent-enquiries__table,
+  .recent-enquiries__table tbody {
+    display: block;
+  }
+
+  .recent-enquiries__table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "customer status"
+      "service  date";
+    gap: 0.4rem 1rem;
+    align-items: center;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(244, 238, 227, 0.08);
+  }
+
+  .recent-enquiries__table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .recent-enquiries__table .recent-enquiries__customer {
+    grid-area: customer;
+  }
+
+  /* 3rem = avatar width + gap, so the service lines up under the name */
+  .recent-enquiries__table .recent-enquiries__service {
+    grid-area: service;
+    padding-left: 3rem;
+  }
+
+  .recent-enquiries__table .recent-enquiries__status {
+    grid-area: status;
+    justify-self: end;
+  }
+
+  .recent-enquiries__table .recent-enquiries__date {
+    grid-area: date;
+    justify-self: end;
+  }
+}

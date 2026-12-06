@@ -14,12 +14,14 @@ const statConfig = [
     key: "totalCustomers",
     label: "Total Customers",
     description: "Registered customers",
+    value:"127",
     icon: Users,
   },
   {
     key: "activeServices",
     label: "Active Services",
     description: "Currently available",
+    value: "59",
     icon: Scissors,
   },
   {
@@ -36,7 +38,8 @@ const statConfig = [
   },
 ];
 
-export default function OverviewStats({ stats = {} }) {
+// export default function OverviewStats({ stats = {} }) {
+export default function OverviewStats() {
   return (
     <section className="overview-stats">
       <header className="overview-stats__header">
@@ -52,7 +55,7 @@ export default function OverviewStats({ stats = {} }) {
             key={item.key}
             icon={item.icon}
             label={item.label}
-            value={stats[item.key]}
+            value={item.value}
             description={item.description}
           />
         ))}

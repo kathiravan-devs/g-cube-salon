@@ -1,7 +1,52 @@
-/* Dashboard-specific styles only. Avoid global main selectors. */
-.admin-layout__content main {
+/* Page-level layout only. Each section styles itself in its own CSS file. */
+.admin-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
   width: 100%;
   min-width: 0;
-  margin: 0;
-  padding: 0;
+}
+
+/* Wide screens: recent enquiries (wide) | side column (narrow) */
+.admin-dashboard__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.admin-dashboard__side {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+/* Below this the two columns stack. The side panels sit two-up when there is
+   room (18rem each) and one-per-row when there isn't. */
+@media (max-width: 1280px) {
+  .admin-dashboard__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-dashboard__side {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
+
+  /* Salon information (the last panel) takes the full row. */
+  .admin-dashboard__side > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .admin-dashboard {
+    gap: 1.25rem;
+  }
+
+  .admin-dashboard__grid,
+  .admin-dashboard__side {
+    gap: 0.75rem;
+  }
 }

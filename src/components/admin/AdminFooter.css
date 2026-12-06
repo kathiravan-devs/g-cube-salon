@@ -1,0 +1,29 @@
+/* The left offset for the sidebar lives in AdminLayout.css,
+   next to the header's, so both stay in sync. */
+.admin-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 1.5rem;
+  padding: 1rem clamp(20px, 3vw, 36px);
+  color: #a8a194;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-align: left;
+  background: transparent;
+  border-top: 1px solid rgba(214, 163, 84, 0.45);
+}
+
+.admin-footer p {
+  margin: 0;
+}
+
+.admin-footer__name {
+  color: #d6a354;
+}
+
+.admin-footer__dot {
+  margin: 0 0.75rem;
+}
