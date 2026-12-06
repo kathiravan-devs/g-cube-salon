@@ -1,32 +1,27 @@
-
-import { Header } from "../../../components/Header";
-import { Footer } from "../../../components/Footer";
+import { useOutletContext } from "react-router-dom";
 import { Hero } from "./Hero";
 import { InfoStrip } from "./InfoStrip";
 import { OurServices } from "./ServiceCard";
 import { Stylist } from "./Stylist";
 import { GallerySection } from "./GallerySection";
-import { FollowUs } from "../../../components/FollowUs";
-import { Reviews } from "../../../components/Reviews";
-import { BookingSection } from "../../../components/BookingSection";
+import { FollowUs } from "../../../components/public/FollowUs";
+import { Reviews } from "../../../components/public/Reviews";
+import { BookingSection } from "../../../components/public/BookingSection";
 import './home.css';
 
+export function Home() {
+  const { categories, services, salonData, loading, error } = useOutletContext();
 
-export function Home({categories, services, salonData , loading, error}) {
-
-    return (
-        <>
-            <Header salonData={salonData}/>
-            <Hero />
-            <InfoStrip salonData={salonData} />
-            <OurServices categories={categories} services={services} loading={loading} error={error} />
-            <Stylist />
-            <GallerySection />
-            <FollowUs salonData={salonData} />
-            <Reviews />
-            <BookingSection salonData={salonData} />
-            <Footer  categories = {categories} salonData={salonData}/>
-        </>
-    );
-
+  return (
+    <>
+      <Hero />
+      <InfoStrip salonData={salonData} />
+      <OurServices categories={categories} services={services} loading={loading} error={error} />
+      <Stylist />
+      <GallerySection />
+      <FollowUs salonData={salonData} />
+      <Reviews />
+      <BookingSection salonData={salonData} />
+    </>
+  );
 }

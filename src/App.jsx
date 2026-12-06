@@ -3,6 +3,9 @@ import { Route, Routes } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
 import { useSalonData } from "./hooks/useSalonData";
 
+import { PublicLayout } from "./layouts/PublicLayout";
+import { AdminLayout } from "./layouts/AdminLayout";
+
 import { AboutPage } from "./pages/public/about/AboutPage";
 import { BookingUnavailable } from "./pages/public/booking/BookingUnavailable";
 import { ContactPage } from "./pages/public/contact/ContactPage";
@@ -14,49 +17,27 @@ import AdminLogin from "./pages/admin/login/AdminLogin";
 import { AdminDashboard } from "./pages/admin/dashboard/AdminDashboard";
 
 function App() {
-  const { categories, services, salonData, loading, error } = useSalonData();
-
-  const publicPageProps = { categories, salonData };
+  const salonDataState = useSalonData();
 
   return (
     <>
       <ScrollToTop />
 
       <Routes>
-        <Route
-          path="/"
-          element={
-            <Home
-              {...publicPageProps}
-              services={services}
-              loading={loading}
-              error={error}
-            />
-          }
-        />
-        <Route
-          path="/services"
-          element={
-            <Services
-              {...publicPageProps}
-              services={services}
-              loading={loading}
-              error={error}
-            />
-          }
-        />
-        <Route path="/contact" element={<ContactPage {...publicPageProps} />} />
-        <Route path="/booking" element={<BookingUnavailable {...publicPageProps} />} />
-        <Route path="/gallery" element={<Gallery {...publicPageProps} />} />
-        <Route path="/about" element={<AboutPage {...publicPageProps} />} />
-        <Route
-          path="/admin/login"
-          element={<AdminLogin salonData={salonData} />}
-        />
-        <Route
-          path="/admin/dashboard"
-          element={<AdminDashboard salonData={salonData} />}
-        />
+        <Route element={<PublicLayout {...salonDataState} />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/booking" element={<BookingUnavailable />} />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/about" element={<AboutPage />} />
+        </Route>
+
+        <Route path="/admin/login" element={<AdminLogin salonData={salonDataState.salonData} />} />
+
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route path="dashboard" element={<AdminDashboard />} />
+        </Route>
       </Routes>
     </>
   );
