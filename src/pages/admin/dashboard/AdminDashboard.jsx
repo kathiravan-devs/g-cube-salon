@@ -1,5 +1,8 @@
 import './AdminDashboard.css';
 
 export function AdminDashboard() {
-  return null;
+  return (
+    <>
+    </>
+  );
 }
