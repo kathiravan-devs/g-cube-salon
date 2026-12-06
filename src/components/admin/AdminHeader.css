@@ -1,70 +1,67 @@
-.admin-header {
+ .admin-header {
+  box-sizing: border-box;
   width: 100%;
   min-height: 82px;
-  padding: 16px 20px;
+  padding: 16px 24px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 30px;
-
+  gap: 20px;
   background: #0d0d0d;
   border-bottom: 1px solid #343434;
 }
 
-/* Search */
-
 .admin-header-search {
-  width: 305px;
-  height: 48px;
+  width: min(305px, 38vw);
+  min-width: 0;
+  height: 46px;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 0 16px;
-
+  padding: 0 14px;
   color: #d6b46c;
   border: 1px solid #383838;
-  border-radius: 12px;
+  border-radius: 10px;
   background: #111111;
+}
+
+.admin-header-search:focus-within {
+  border-color: #c9a45f;
+  box-shadow: 0 0 0 3px rgba(201, 164, 95, 0.12);
 }
 
 .admin-header-search input {
   width: 100%;
-  border: none;
-  outline: none;
+  min-width: 0;
+  border: 0;
+  outline: 0;
   background: transparent;
-
   color: #f5f5f5;
-  font-size: 15px;
+  font: inherit;
+  font-size: 14px;
 }
 
 .admin-header-search input::placeholder {
   color: #929292;
 }
 
-/* Record Call */
-
 .record-call-btn {
-  min-height: 48px;
-  padding: 0 20px;
-
-  display: flex;
+  min-height: 46px;
+  flex-shrink: 0;
+  padding: 0 18px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-
+  gap: 9px;
   border: 1px solid #d9b66e;
-  border-radius: 12px;
-  background: linear-gradient(
-    135deg,
-    #e8c77f,
-    #cba45b
-  );
-
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e8c77f, #cba45b);
   color: #111111;
-  font-size: 15px;
+  font: inherit;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .record-call-btn:hover {
@@ -72,28 +69,44 @@
   transform: translateY(-1px);
 }
 
-/* Responsive */
+.record-call-btn:focus-visible,
+.admin-header-search input:focus-visible {
+  outline: 2px solid #e2c17e;
+  outline-offset: 3px;
+}
 
 @media (max-width: 600px) {
   .admin-header {
     min-height: 70px;
-    padding: 12px;
+    padding: 12px 14px 12px 68px;
     gap: 10px;
   }
 
   .admin-header-search {
-    flex: 1;
+    flex: 1 1 auto;
     width: auto;
-    min-width: 0;
+    height: 44px;
+    padding: 0 10px;
+    gap: 8px;
   }
 
   .record-call-btn {
+    min-height: 44px;
     padding: 0 12px;
     font-size: 13px;
   }
 }
 
 @media (max-width: 380px) {
+  .admin-header {
+    padding-right: 10px;
+    gap: 8px;
+  }
+
+  .record-call-btn {
+    padding: 0 10px;
+  }
+
   .record-call-btn span {
     display: none;
   }
