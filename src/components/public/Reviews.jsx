@@ -1,7 +1,7 @@
 import { FaQuoteLeft, FaStar } from 'react-icons/fa';
 import { ArrowRight } from 'lucide-react';
 import { reviews } from '../../data/reviews';
-import './reviews.css';
+import '../reviews.css';
 
 const googleListing = {
     rating: 0,
@@ -65,7 +65,7 @@ export function Reviews() {
                                     <span className="review-card__author-info">
                                         <span className="review-card__name">{review.name}</span>
                                         <span className="review-card__source">
-                                            <img src="./images/google.png" alt="G" aria-hidden="true" className='google-icon'/>
+                                            <img src="/images/google.png" alt="G" aria-hidden="true" className='google-icon'/>
                                             Posted on {review.source}
                                         </span>
                                     </span>
