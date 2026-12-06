@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Phone, CalendarDays, ArrowRight } from 'lucide-react';
-import './booking-section.css';
+import '../booking-section.css';
 
 export function BookingSection({salonData}) {
     return (
