@@ -1,0 +1,51 @@
+.admin-layout {
+  --admin-sidebar-width: 260px;
+  min-height: 100vh;
+  background: #080808;
+  color: #f4eee3;
+}
+
+/* The sidebar is fixed, so the workspace must reserve its width. */
+.admin-layout > .admin-header {
+  margin-left: var(--admin-sidebar-width);
+  width: calc(100% - var(--admin-sidebar-width));
+  position: relative;
+  z-index: 10;
+}
+
+.admin-layout__content {
+  min-width: 0;
+  min-height: calc(100vh - 82px);
+  margin-left: var(--admin-sidebar-width);
+  padding: clamp(20px, 3vw, 36px);
+}
+
+.admin-layout__content > main {
+  min-width: 0;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .admin-layout > .admin-header {
+    margin-left: 0;
+    width: 100%;
+    padding-left: 72px;
+  }
+
+  .admin-layout__content {
+    min-height: calc(100vh - 70px);
+    margin-left: 0;
+    padding: 22px 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .admin-layout > .admin-header {
+    padding-left: 64px;
+    padding-right: 10px;
+  }
+
+  .admin-layout__content {
+    padding: 18px 12px;
+  }
+}
