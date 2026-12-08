@@ -14,6 +14,12 @@ export const recentEnquiries = [
   { id: 2, customerName: "Meena S.", service: "Hair spa", status: "FOLLOW_UP", date: "2025-04-26" },
   { id: 3, customerName: "Karthik R.", service: "Hair styling", status: "CONTACTED", date: "2025-04-26" },
   { id: 4, customerName: "Divya P.", service: "Facial", status: "COMPLETED", date: "2025-04-25" },
+  { id: 2, customerName: "Meena S.", service: "Hair spa", status: "FOLLOW_UP", date: "2025-04-26" },
+  { id: 3, customerName: "Karthik R.", service: "Hair styling", status: "CONTACTED", date: "2025-04-26" },
+  { id: 4, customerName: "Divya P.", service: "Facial", status: "COMPLETED", date: "2025-04-25" },
+  { id: 2, customerName: "Meena S.", service: "Hair spa", status: "FOLLOW_UP", date: "2025-04-26" },
+  { id: 3, customerName: "Karthik R.", service: "Hair styling", status: "CONTACTED", date: "2025-04-26" },
+  { id: 4, customerName: "Divya P.", service: "Facial", status: "COMPLETED", date: "2025-04-25" },
 ];
 
 export const salonInfo = {
