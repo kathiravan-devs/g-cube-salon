@@ -13,7 +13,7 @@ import { Gallery } from "./pages/public/gallery/GalleryPage";
 import { Home } from "./pages/public/home/Home";
 import { Services } from "./pages/public/services/Services";
 
-import AdminLogin from "./pages/admin/login/AdminLogin";
+import AuthPage from "./pages/auth/AuthPage";
 import { AdminDashboard } from "./pages/admin/dashboard/AdminDashboard";
 
 import AdminProtectedRoute from "./routes/AdminProtectedRoute";
@@ -35,10 +35,16 @@ function App() {
           <Route path="/about" element={<AboutPage />} />
         </Route>
 
-        {/* Public admin login */}
+        {/* Shared customer/admin authentication page */}
+        <Route
+          path="/login"
+          element={<AuthPage salonData={salonDataState.salonData} />}
+        />
+
+        {/* Keep the old admin login URL working and preselect Admin */}
         <Route
           path="/admin/login"
-          element={<AdminLogin salonData={salonDataState.salonData} />}
+          element={<AuthPage salonData={salonDataState.salonData} />}
         />
 
         {/* Protected admin routes */}
