@@ -61,7 +61,9 @@ export default function AuthPage({ salonData }) {
   const [searchParams] = useSearchParams();
 
   const [role, setRole] = useState(
-    searchParams.get("role") === "admin" ? "admin" : "customer"
+    searchParams.get("role") === "admin" || location.pathname === "/admin/login"
+      ? "admin"
+      : "customer"
   );
   const [customerMode, setCustomerMode] = useState("login");
   const [showPassword, setShowPassword] = useState(false);
