@@ -3,7 +3,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, House, Lock, LogIn, Mail } from 'lucide-react';
 import { MdAdminPanelSettings } from 'react-icons/md';
 
-import { AuthError, loginAdmin } from './authService';
+import { AuthError } from './authService';
+import { useAdminAuth } from '../../../context/useAdminAuth';
 import './AdminLogin.css';
 
 const LOGO_SRC = '/logo/logo.png';
@@ -62,6 +63,9 @@ function Field({ id, label, icon, trailing, error, ...inputProps }) {
 }
 
 export default function AdminLogin({salonData}) {
+
+  const { login } = useAdminAuth();
+
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -98,7 +102,7 @@ export default function AdminLogin({salonData}) {
     setLoading(true);
 
     try {
-      await loginAdmin({
+      await login({
         email: values.email.trim(),
         password: values.password,
         remember,

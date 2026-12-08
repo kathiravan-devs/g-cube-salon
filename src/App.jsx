@@ -16,6 +16,8 @@ import { Services } from "./pages/public/services/Services";
 import AdminLogin from "./pages/admin/login/AdminLogin";
 import { AdminDashboard } from "./pages/admin/dashboard/AdminDashboard";
 
+import AdminProtectedRoute from "./routes/AdminProtectedRoute";
+
 function App() {
   const salonDataState = useSalonData();
 
@@ -33,10 +35,17 @@ function App() {
           <Route path="/about" element={<AboutPage />} />
         </Route>
 
-        <Route path="/admin/login" element={<AdminLogin salonData={salonDataState.salonData} />} />
+        {/* Public admin login */}
+        <Route
+          path="/admin/login"
+          element={<AdminLogin salonData={salonDataState.salonData} />}
+        />
 
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route path="dashboard" element={<AdminDashboard />} />
+        {/* Protected admin routes */}
+        <Route element={<AdminProtectedRoute />}>
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route path="dashboard" element={<AdminDashboard />} />
+          </Route>
         </Route>
       </Routes>
     </>
