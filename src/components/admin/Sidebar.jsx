@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 
 import {
@@ -61,9 +61,14 @@ function Sidebar({
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
 
+  const previousPath = useRef(location.pathname);
+
   // Close mobile sidebar after navigation.
   useEffect(() => {
-    setIsOpen(false);
+    if (previousPath.current !== location.pathname) {
+      previousPath.current = location.pathname;
+      setIsOpen(false);
+    }
   }, [location.pathname]);
 
   // Prevent background scrolling while mobile menu is open.

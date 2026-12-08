@@ -1,0 +1,183 @@
+/* Shared authentication page additions.
+   The existing AdminLogin.css supplies the base G Cube layout and form styles. */
+
+.auth-page .gc-login__main {
+  min-height: 100vh;
+}
+
+.auth-hero {
+  background-position: center;
+}
+
+.auth-card {
+  width: min(100%, 35rem);
+  border-color: var( --dark-gold, rgba(201, 169, 110, 0.45));
+}
+
+.auth-role-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--dark);
+}
+
+.auth-role-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.9rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 0.6rem;
+  background: transparent;
+  color: var(--text-subtle);
+  font: 500 0.9rem/1.2 var(--font-body);
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.auth-role-tab svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.auth-role-tab:hover {
+  color: var(--white);
+}
+
+.auth-role-tab.is-active {
+  color: var(--dark);
+  background: var(--auth-gold);
+  border-color: var(--auth-gold);
+  box-shadow: 0 4px 16px rgba(201, 169, 110, 0.2);
+}
+
+.auth-form {
+  gap: 1.1rem;
+  margin-top: 1.7rem;
+}
+
+.auth-field-wrap {
+  min-width: 0;
+}
+
+.auth-mode-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.35rem;
+  color: var(--text-subtle);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.auth-mode-switch button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: 600 0.9rem/1.4 var(--font-body);
+  color: var(--gold);
+  cursor: pointer;
+}
+
+.auth-mode-switch button:hover {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-success {
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(114, 201, 154, 0.45);
+  border-radius: 0.75rem;
+  background: rgba(114, 201, 154, 0.09);
+  color: #a8e4c1;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.auth-home-link {
+  margin-top: 1.25rem;
+}
+
+.auth-page .gc-card__title {
+  color: var(--auth-gold);
+  font-family: var(--font-heading);
+  font-size: clamp(1.45rem, 2vw, 1.8rem);
+  font-weight: 600;
+}
+
+.auth-page .gc-btn--primary {
+  background: var(--auth-gold);
+  border-color: var(--auth-gold);
+  color: var(--dark);
+  font-weight: 700;
+  box-shadow: 0 5px 18px rgba(201, 169, 110, 0.16);
+}
+
+.auth-page .gc-btn--primary:hover:not(:disabled) {
+  background: var(--auth-gold-hover);
+  border-color: var(--auth-gold-hover);
+}
+
+.auth-page .gc-field:focus-within {
+  border-color: var(--auth-gold);
+  box-shadow: 0 0 0 3px var(--auth-gold-soft);
+}
+
+.auth-page .gc-link {
+  color: var(--gold);
+}
+
+.auth-page .gc-link:hover {
+  color: var(--auth-gold-hover);
+}
+
+.auth-page a:focus-visible,
+.auth-page button:focus-visible {
+  outline: 2px solid var(--auth-gold);
+  outline-offset: 3px;
+}
+
+@media (max-width: 899px) {
+  .auth-page .gc-login__main {
+    min-height: auto;
+  }
+
+  .auth-page .gc-hero {
+    min-height: 10rem;
+  }
+
+  .auth-page .gc-hero__title {
+    margin-top: 0.8rem;
+    font-size: 2rem;
+  }
+
+  .auth-page .gc-hero__text {
+    max-width: 26rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .auth-card {
+    width: min(100%, 35rem);
+  }
+}
+
+@media (max-width: 479px) {
+  .auth-role-tab {
+    min-height: 2.65rem;
+    font-size: 0.82rem;
+  }
+
+  .auth-form {
+    gap: 0.95rem;
+  }
+}

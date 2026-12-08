@@ -6,10 +6,65 @@ const API_BASE_URL = (
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
+  withCredentials: true,
   headers: {
     Accept: "application/json",
     "Content-Type": "application/json",
   },
+});
+
+const CSRF_COOKIE_NAME = "XSRF-TOKEN";
+const CSRF_HEADER_NAME = "X-XSRF-TOKEN";
+const CSRF_URL = "/api/v1/auth/csrf";
+const STATE_CHANGING_METHODS = new Set(["post", "put", "patch", "delete"]);
+
+let csrfRequest = null;
+
+function readCookie(name) {
+  const cookie = document.cookie
+    .split("; ")
+    .find((item) => item.startsWith(`${name}=`));
+
+  if (!cookie) return null;
+  
+  return decodeURIComponent(cookie.substring(name.length + 1));
+}
+
+async function getCsrfToken() {
+  let token = readCookie(CSRF_COOKIE_NAME);
+
+  if (token) return token;
+
+  if (!csrfRequest) {
+    csrfRequest = api
+      .get(CSRF_URL)
+      .finally(() => {
+        csrfRequest = null;
+      });
+  }
+
+  await csrfRequest;
+
+  token = readCookie(CSRF_COOKIE_NAME);
+
+  if (!token) {
+    throw new Error("Unable to obtain the CSRF token from the server.");
+  }
+
+  return token;
+}
+
+api.interceptors.request.use(async (config) => {
+  const method = (config.method || "get").toLowerCase();
+
+  if (STATE_CHANGING_METHODS.has(method)) {
+    const csrfToken = await getCsrfToken();
+
+    config.headers = config.headers || {};
+    config.headers[CSRF_HEADER_NAME] = csrfToken;
+  }
+
+  return config;
 });
 
 export const salonApi = {
