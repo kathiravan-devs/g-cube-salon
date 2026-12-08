@@ -26,7 +26,7 @@ function readCookie(name) {
     .find((item) => item.startsWith(`${name}=`));
 
   if (!cookie) return null;
-
+  
   return decodeURIComponent(cookie.substring(name.length + 1));
 }
 
