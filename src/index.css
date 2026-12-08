@@ -25,6 +25,13 @@
     --dark-gold: #8f754c;
     --gold-soft: rgba(201, 169, 110, 0.12);
 
+    /* ---------- Authentication page palette ---------- */
+    --auth-gold: #c9a96e;
+    --auth-gold-hover: #d8ba83;
+    --auth-gold-soft: rgba(201, 169, 110, 0.14);
+    --auth-white: #ffffff;
+    --auth-dark: #080808;
+
     /* ---------- Borders ---------- */
     --line: rgba(255, 255, 255, 0.16);
     --line-strong: rgba(255, 255, 255, 0.35);
