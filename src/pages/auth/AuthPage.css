@@ -52,8 +52,9 @@
 
 .auth-role-tab.is-active {
   color: var(--dark);
-  background: var(--white);
-  border-color: var(--white);
+  background: var(--auth-gold);
+  border-color: var(--auth-gold);
+  box-shadow: 0 4px 16px rgba(201, 169, 110, 0.2);
 }
 
 .auth-form {
@@ -107,26 +108,28 @@
 }
 
 .auth-page .gc-card__title {
-  color: var(--white);
+  color: var(--auth-gold);
   font-family: var(--font-body);
   font-size: clamp(1.45rem, 2vw, 1.8rem);
   font-weight: 600;
 }
 
 .auth-page .gc-btn--primary {
-  background: var(--white);
-  border-color: var(--white);
+  background: var(--auth-gold);
+  border-color: var(--auth-gold);
   color: var(--dark);
+  font-weight: 700;
+  box-shadow: 0 5px 18px rgba(201, 169, 110, 0.16);
 }
 
 .auth-page .gc-btn--primary:hover:not(:disabled) {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background: var(--auth-gold-hover);
+  border-color: var(--auth-gold-hover);
 }
 
 .auth-page .gc-field:focus-within {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.13);
+  border-color: var(--auth-gold);
+  box-shadow: 0 0 0 3px var(--auth-gold-soft);
 }
 
 .auth-page .gc-link {
@@ -134,12 +137,12 @@
 }
 
 .auth-page .gc-link:hover {
-  color: var(--white);
+  color: var(--auth-gold-hover);
 }
 
 .auth-page a:focus-visible,
 .auth-page button:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--auth-gold);
   outline-offset: 3px;
 }
 
