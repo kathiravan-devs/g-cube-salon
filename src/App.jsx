@@ -16,6 +16,7 @@ import { Services } from "./pages/public/services/Services";
 import AuthPage from "./pages/auth/AuthPage";
 import { AdminDashboard } from "./pages/admin/dashboard/AdminDashboard";
 
+import { BookingsPage } from './pages/admin/bookings/BookingsPage';
 import AdminProtectedRoute from "./routes/AdminProtectedRoute";
 
 function App() {
@@ -51,6 +52,7 @@ function App() {
         <Route element={<AdminProtectedRoute />}>
           <Route path="/admin" element={<AdminLayout />}>
             <Route path="dashboard" element={<AdminDashboard />} />
+            <Route path="bookings" element={<BookingsPage />} />
           </Route>
         </Route>
       </Routes>
