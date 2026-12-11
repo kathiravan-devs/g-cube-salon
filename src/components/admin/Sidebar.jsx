@@ -1,183 +1,214 @@
 
-import { useState, useEffect, useRef } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { useEffect, useState } from "react";
+import { NavLink } from "react-router-dom";
 
 import {
   LayoutDashboard,
+  CalendarCheck,
+  Scissors,
   Users,
-  MessageSquare,
-  UserRound,
-  Settings,
+  Images,
+  Clock,
+  Store,
   LogOut,
   Menu,
   X,
   ChevronDown,
-} from 'lucide-react';
+} from "lucide-react";
 
-import { FaScissors } from 'react-icons/fa6';
+import "./Sidebar.css";
 
-import './Sidebar.css';
+const LOGO_SRC = "/logo/logo.png";
 
-const LOGO_SRC = '/logo/logo.png';
-
-const navigationItems = [
+const navigationGroups = [
   {
-    title: 'Overview',
-    path: '/admin/dashboard',
-    icon: LayoutDashboard,
+    label: "MAIN MENU",
+    items: [
+      {
+        title: "Overview",
+        path: "/admin/dashboard",
+        icon: LayoutDashboard,
+      },
+      {
+        title: "Bookings",
+        path: "/admin/bookings",
+        icon: CalendarCheck,
+      },
+      {
+        title: "Services",
+        path: "/admin/services",
+        icon: Scissors,
+      },
+      {
+        title: "Customers",
+        path: "/admin/customers",
+        icon: Users,
+      },
+      {
+        title: "Gallery",
+        path: "/admin/gallery",
+        icon: Images,
+      },
+    ],
   },
   {
-    title: 'Services',
-    path: '/admin/services',
-    icon: FaScissors,
-  },
-  {
-    title: 'Customers',
-    path: '/admin/customers',
-    icon: Users,
-  },
-  {
-    title: 'Bookings',
-    path: '/admin/bookings',
-    icon: MessageSquare,
-  },
-  {
-    title: 'Staff',
-    path: '/admin/staff',
-    icon: UserRound,
-  },
-  {
-    title: 'Salon Settings',
-    path: '/admin/settings',
-    icon: Settings,
+    label: "MANAGEMENT",
+    items: [
+      {
+        title: "Business Hours",
+        path: "/admin/business-hours",
+        icon: Clock,
+      },
+      {
+        title: "Salon Details",
+        path: "/admin/salon",
+        icon: Store,
+      },
+    ],
   },
 ];
 
 function Sidebar({
-  adminName = 'Admin Owner',
-  adminEmail = 'admin@gcubesalon.com',
+  adminName = "Admin Owner",
+  adminEmail = "admin@gcubesalon.com",
   onLogout,
 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const location = useLocation();
 
-  const previousPath = useRef(location.pathname);
-
-  // Close mobile sidebar after navigation.
+  // Prevent background scrolling when the mobile sidebar is open.
   useEffect(() => {
-    if (previousPath.current !== location.pathname) {
-      previousPath.current = location.pathname;
-      setIsOpen(false);
+    const previousOverflow = document.body.style.overflow;
+
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
     }
-  }, [location.pathname]);
-
-  // Prevent background scrolling while mobile menu is open.
-  useEffect(() => {
-    document.body.style.overflow = isOpen ? 'hidden' : '';
 
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = previousOverflow;
     };
   }, [isOpen]);
+
+  const closeSidebar = () => setIsOpen(false);
 
   return (
     <>
       {/* Mobile menu button */}
       <button
+        type="button"
         className="sidebar-menu-toggle"
         onClick={() => setIsOpen(true)}
         aria-label="Open navigation menu"
+        aria-expanded={isOpen}
+        aria-controls="admin-sidebar"
       >
-        <Menu size={24} />
+        <Menu size={23} />
       </button>
 
       {/* Mobile overlay */}
       {isOpen && (
-        <div
+        <button
+          type="button"
           className="sidebar-overlay"
-          onClick={() => setIsOpen(false)}
+          onClick={closeSidebar}
+          aria-label="Close navigation menu"
         />
       )}
 
-      <aside className={`admin-sidebar ${isOpen ? 'sidebar-open' : ''}`}>
-
+      {/* Sidebar */}
+      <aside
+        id="admin-sidebar"
+        className={`admin-sidebar ${isOpen ? "sidebar-open" : ""}`}
+      >
         {/* Brand */}
         <div className="sidebar-brand">
-
           <button
+            type="button"
             className="sidebar-close"
-            onClick={() => setIsOpen(false)}
+            onClick={closeSidebar}
             aria-label="Close navigation menu"
           >
-            <X size={23} />
+            <X size={22} />
           </button>
 
           <img
             src={LOGO_SRC}
-            alt="G Cube Salon Logo"
+            alt="G Cube Salon"
             className="sidebar-logo"
           />
 
           <h1 className="brand-name__sidebar">G CUBE</h1>
           <p className="brand-subtitle">SALON</p>
           <span className="brand-caption">MANAGEMENT</span>
-
         </div>
 
         {/* Navigation */}
-        <nav className="sidebar-navigation">
+        <nav
+          className="sidebar-navigation"
+          aria-label="Admin navigation"
+        >
+          {navigationGroups.map((group) => (
+            <div className="sidebar-group" key={group.label}>
+              <p className="sidebar-group-label">
+                {group.label}
+              </p>
 
-          {navigationItems.map((item) => {
-            const Icon = item.icon;
+              {group.items.map((item) => {
+                const Icon = item.icon;
 
-            return (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                end={item.path === '/admin/dashboard'}
-                className={({ isActive }) =>
-                  `sidebar-link ${isActive ? 'active' : ''}`
-                }
-              >
-                <Icon size={23} strokeWidth={2} />
-
-                <span>{item.title}</span>
-              </NavLink>
-            );
-          })}
-
+                return (
+                  <NavLink
+                    key={item.path}
+                    to={item.path}
+                    end={item.path === "/admin/dashboard"}
+                    onClick={closeSidebar}
+                    className={({ isActive }) =>
+                      `sidebar-link ${isActive ? "active" : ""}`
+                    }
+                  >
+                    <Icon size={21} strokeWidth={1.9} />
+                    <span>{item.title}</span>
+                  </NavLink>
+                );
+              })}
+            </div>
+          ))}
         </nav>
 
         {/* Bottom section */}
         <div className="sidebar-bottom">
-
           {/* Admin profile */}
-          <button className="sidebar-profile">
-
+          <div className="sidebar-profile">
             <div className="profile-avatar">
               {adminName.charAt(0).toUpperCase()}
             </div>
 
             <div className="profile-details">
-              <span className="profile-name">{adminName}</span>
-              <span className="profile-email">{adminEmail}</span>
+              <span className="profile-name">
+                {adminName}
+              </span>
+
+              <span className="profile-email">
+                {adminEmail}
+              </span>
             </div>
 
-            <ChevronDown size={17} className="profile-chevron" />
-
-          </button>
+            <ChevronDown
+              size={17}
+              className="profile-chevron"
+            />
+          </div>
 
           {/* Logout */}
           <button
+            type="button"
             className="sidebar-logout"
             onClick={onLogout}
+            disabled={!onLogout}
           >
-            <LogOut size={21} />
+            <LogOut size={20} />
             <span>Logout</span>
           </button>
-
         </div>
-
       </aside>
     </>
   );
