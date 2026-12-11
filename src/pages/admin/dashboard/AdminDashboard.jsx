@@ -39,6 +39,7 @@ function mapSalonInfo(data) {
       (data.openingTime && data.closingTime
         ? `${data.openingTime} - ${data.closingTime}`
         : "Hours not available"),
+    onlineBookingEnabled: data.onlineBookingEnabled,
     phone: data.phone,
     phoneHref: data.phoneHref,
     mapsUrl: data.mapsUrl,
