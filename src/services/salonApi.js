@@ -26,7 +26,7 @@ function readCookie(name) {
     .find((item) => item.startsWith(`${name}=`));
 
   if (!cookie) return null;
-  
+
   return decodeURIComponent(cookie.substring(name.length + 1));
 }
 
@@ -69,6 +69,27 @@ api.interceptors.request.use(async (config) => {
 
 export const salonApi = {
   getCategories: () => api.get("/api/v1/categories"),
+
   getServices: () => api.get("/api/v1/services"),
+
   getSalonDetails: () => api.get("/api/v1/salon"),
+
+  updateSalonDetails: (data) => api.put("/api/v1/admin/salon", data),
+
+  updateOnlineBooking: (enabled) =>
+    api.patch("/api/v1/admin/salon/online-booking", {
+      enabled,
+    }),
+
+  getAdminServices: () => api.get("/api/v1/admin/services"),
+
+  getPendingBookings: () => api.get("/api/v1/admin/bookings/pending"),
+
+  getBookingsByDate: (date) =>
+    api.get("/api/v1/admin/bookings/date", {
+      params: { date },
+    }),
+
+  getActionableBookings: () => api.get("/api/v1/admin/bookings/actionable"),
+
 };

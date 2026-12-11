@@ -37,8 +37,8 @@ const navigationItems = [
     icon: Users,
   },
   {
-    title: 'Enquiries',
-    path: '/admin/enquiries',
+    title: 'Bookings',
+    path: '/admin/bookings',
     icon: MessageSquare,
   },
   {
