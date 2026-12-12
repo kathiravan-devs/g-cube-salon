@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import { ServiceHero } from "./ServiceHero";
 import { ServicesBrowser } from "./ServiceBrowser";
-import { BookingSection } from "../../../components/public/BookingSection";
+import { BookingUnavailable } from "../../../components/customer/booking/BookingUnavailable";
 import "../../../styles/buttons.css";
 import "./services.css";
 
@@ -24,7 +24,7 @@ export function Services() {
           error={error}
         />
       </main>
-      <BookingSection salonData={salonData} />
+      <BookingUnavailable salonData={salonData} />
     </>
   );
 }

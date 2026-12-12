@@ -1,33 +1,17 @@
-import { Search, Phone } from "lucide-react";
+
 import "./AdminHeader.css";
 
-function AdminHeader({
-  searchValue = "",
-  onSearchChange,
-  onRecordCall,
-}) {
+function AdminHeader() {
   return (
     <header className="admin-header">
-      <div className="admin-header-search">
-        <Search size={21} />
-
-        <input
-          type="search"
-          placeholder="Search..."
-          value={searchValue}
-          onChange={(e) => onSearchChange?.(e.target.value)}
-          aria-label="Search dashboard"
-        />
+      <div className="admin-header__content">
+        <span className="admin-header__label">
+          G CUBE SALON
+        </span>
+        <span className="admin-header__subtitle">
+          Admin Panel
+        </span>
       </div>
-
-      <button
-        type="button"
-        className="record-call-btn"
-        onClick={onRecordCall}
-      >
-        <Phone size={19} fill="currentColor" />
-        <span>+ Record a call</span>
-      </button>
     </header>
   );
 }

@@ -13,7 +13,7 @@ export default function AdminProtectedRoute() {
     return (
       <div role="alert">
         <p>Unable to verify your admin session.</p>
-        <button onClick={() => refreshAdmin().catch(() => {})}>
+        <button onClick={() => refreshAdmin().catch(() => { })}>
           Retry
         </button>
       </div>

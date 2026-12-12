@@ -18,3 +18,26 @@ export async function loginCustomer(credentials) {
 
   return response.data;
 }
+
+export async function getCurrentCustomer() {
+  try {
+    const response = await api.get(
+      "/api/v1/auth/customer/me"
+    );
+
+    return response.data;
+  } catch (error) {
+    if (
+      error.response?.status === 401 ||
+      error.response?.status === 403
+    ) {
+      return null;
+    }
+
+    throw error;
+  }
+}
+
+export async function logoutCustomer() {
+  await api.post("/api/v1/auth/logout");
+}

@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom";
+import { Outlet, Route, Routes } from "react-router-dom";
 
 import ScrollToTop from "./components/ScrollToTop";
 import { useSalonData } from "./hooks/useSalonData";
@@ -15,8 +15,48 @@ import { Services } from "./pages/public/services/Services";
 
 import AuthPage from "./pages/auth/AuthPage";
 import { AdminDashboard } from "./pages/admin/dashboard/AdminDashboard";
+import { BookingsPage } from './pages/admin/bookings/BookingsPage';
 
 import AdminProtectedRoute from "./routes/AdminProtectedRoute";
+
+import CustomerProtectedRoute from "./routes/CustomerProtectedRoute";
+import CustomerDashboard from "./pages/customer/dashboard/CustomerDashboard";
+
+import BookingPage from "./pages/customer/dashboard/BookingPage";
+
+function BookingAvailabilityRoute({ salonDataState }) {
+  const { salonData, loading, error } = salonDataState;
+
+  if (loading) {
+    return (
+      <div className="booking-page-state">
+        Loading booking information...
+      </div>
+    );
+  }
+
+  if (error || !salonData) {
+    return (
+      <div className="booking-page-state" role="alert">
+        Unable to load salon booking information.
+      </div>
+    );
+  }
+
+  if (salonData.onlineBookingEnabled === false) {
+    return <BookingUnavailable salonData={salonData} />;
+  }
+
+  if (salonData.onlineBookingEnabled !== true) {
+    return (
+      <div className="booking-page-state" role="alert">
+        Booking availability information is unavailable.
+      </div>
+    );
+  }
+
+  return <Outlet />;
+}
 
 function App() {
   const salonDataState = useSalonData();
@@ -30,7 +70,22 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/booking" element={<BookingUnavailable />} />
+          <Route element={
+            <BookingAvailabilityRoute salonDataState={salonDataState} />
+          }>
+            <Route element={<CustomerProtectedRoute />}>
+              <Route
+                path="/booking"
+                element={
+                  <BookingPage
+                    services={salonDataState.services}
+                    loading={salonDataState.loading}
+                    error={salonDataState.error}
+                  />
+                }
+              />
+            </Route>
+          </Route>
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/about" element={<AboutPage />} />
         </Route>
@@ -51,7 +106,15 @@ function App() {
         <Route element={<AdminProtectedRoute />}>
           <Route path="/admin" element={<AdminLayout />}>
             <Route path="dashboard" element={<AdminDashboard />} />
+            <Route path="bookings" element={<BookingsPage />} />
           </Route>
+        </Route>
+
+        <Route element={<CustomerProtectedRoute />}>
+          <Route
+            path="/customer/dashboard"
+            element={<CustomerDashboard />}
+          />
         </Route>
       </Routes>
     </>

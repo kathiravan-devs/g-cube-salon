@@ -1,0 +1,134 @@
+
+.bookings-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: #151515;
+  border: 1px solid #303030;
+  border-radius: 10px;
+}
+
+.bookings-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.bookings-table th,
+.bookings-table td {
+  padding: 17px 18px;
+  border-bottom: 1px solid #292929;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.bookings-table th {
+  color: #aaa49a;
+  background: #191919;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.bookings-table td {
+  color: #e6dfd3;
+}
+
+.bookings-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.bookings-table tbody tr:hover {
+  background: #1b1b1b;
+}
+
+.bookings-table__customer,
+.bookings-table__appointment {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bookings-table__customer strong,
+.bookings-table__appointment strong {
+  color: #f4eee3;
+  font-weight: 500;
+}
+
+.bookings-table__customer span,
+.bookings-table__appointment span {
+  color: #918b81;
+  font-size: 12px;
+}
+
+.bookings-table__view {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 11px;
+  background: transparent;
+  border: 1px solid #494033;
+  border-radius: 6px;
+  color: #d8b56d;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.bookings-table__view:hover {
+  background: #292319;
+}
+
+.booking-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.booking-status--pending {
+  color: #e6c477;
+  background: #302817;
+  border-color: #594724;
+}
+
+.booking-status--confirmed {
+  color: #91cba0;
+  background: #192c20;
+  border-color: #31563c;
+}
+
+.booking-status--rejected {
+  color: #e49a9a;
+  background: #301d1d;
+  border-color: #593333;
+}
+
+.booking-status--cancelled {
+  color: #b5ada3;
+  background: #292725;
+  border-color: #45413c;
+}
+
+.booking-status--completed {
+  color: #a9b9e8;
+  background: #1e2638;
+  border-color: #38476b;
+}
+
+.bookings-table__empty {
+  height: 120px;
+  text-align: center;
+  color: #918b81 !important;
+}
+
+@media (max-width: 768px) {
+  .bookings-table th,
+  .bookings-table td {
+    padding: 14px;
+  }
+}

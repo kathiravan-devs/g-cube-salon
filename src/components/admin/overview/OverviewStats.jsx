@@ -1,9 +1,9 @@
 
 import {
-  Users,
   Scissors,
   MessageSquare,
   CalendarClock,
+  CalendarCheck,
 } from "lucide-react";
 
 import StatCard from "./StatCard";
@@ -11,35 +11,32 @@ import "./OverviewStats.css";
 
 const statConfig = [
   {
-    key: "totalCustomers",
-    label: "Total Customers",
-    description: "Registered customers",
-    value:"127",
-    icon: Users,
+    key: "todaysBookings",
+    label: "Today's Bookings",
+    description: "Appointments scheduled for today",
+    icon: CalendarClock,
   },
   {
     key: "activeServices",
     label: "Active Services",
-    description: "Currently available",
-    value: "59",
+    description: "Currently available services",
     icon: Scissors,
   },
   {
-    key: "newEnquiries",
-    label: "New Enquiries",
-    description: "Awaiting response",
+    key: "pendingBookings",
+    label: "Pending Bookings",
+    description: "Awaiting admin confirmation",
     icon: MessageSquare,
   },
   {
-    key: "followUpsDue",
-    label: "Follow-ups Due",
-    description: "Need attention",
-    icon: CalendarClock,
+    key: "confirmedBookings",
+    label: "Confirmed Bookings",
+    description: "Confirmed appointments for today",
+    icon: CalendarCheck,
   },
 ];
 
-// export default function OverviewStats({ stats = {} }) {
-export default function OverviewStats() {
+export default function OverviewStats({ stats = {} }) {
   return (
     <section className="overview-stats">
       <header className="overview-stats__header">
@@ -55,7 +52,7 @@ export default function OverviewStats() {
             key={item.key}
             icon={item.icon}
             label={item.label}
-            value={item.value}
+            value={stats[item.key]}
             description={item.description}
           />
         ))}

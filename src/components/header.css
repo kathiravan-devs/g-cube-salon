@@ -135,7 +135,9 @@ body {
     gap: 14px;
 
     flex-shrink: 0;
+    min-height: 40px;
 }
+
 
 
 /* Phone */
@@ -207,6 +209,7 @@ body {
     width: 24px;
     stroke-width: 2.3;
 }
+
 .admin-login-button:hover {
     background: var(--accent-hover);
     transform: translateY(-1px);
@@ -231,6 +234,14 @@ body {
 .menu-toggle svg {
     width: 22px;
     height: 22px;
+}
+
+.admin-login-button {
+    flex-shrink: 0;
+}
+
+.admin-login-button svg {
+    flex-shrink: 0;
 }
 
 

@@ -6,7 +6,7 @@ import { Stylist } from "./Stylist";
 import { GallerySection } from "./GallerySection";
 import { FollowUs } from "../../../components/public/FollowUs";
 import { Reviews } from "../../../components/public/Reviews";
-import { BookingSection } from "../../../components/public/BookingSection";
+import { BookingUnavailable } from "../../../components/customer/booking/BookingUnavailable";
 import './home.css';
 
 export function Home() {
@@ -21,7 +21,7 @@ export function Home() {
       <GallerySection />
       <FollowUs salonData={salonData} />
       <Reviews />
-      <BookingSection salonData={salonData} />
+      <BookingUnavailable salonData={salonData} />
     </>
   );
 }
