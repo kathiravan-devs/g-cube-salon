@@ -5,14 +5,18 @@ import './index.css'
 import App from './App.jsx'
 
 import { AdminAuthProvider } from "./context/AdminAuthContext";
+import { CustomerAuthProvider } from "./context/CustomerAuthContext";
+
 
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <AdminAuthProvider>
-        <App />
+        <CustomerAuthProvider>
+          <App />
+        </CustomerAuthProvider>
       </AdminAuthProvider>
     </BrowserRouter>
   </StrictMode>,
-)
+);

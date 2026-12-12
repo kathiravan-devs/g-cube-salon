@@ -15,9 +15,12 @@ import { Services } from "./pages/public/services/Services";
 
 import AuthPage from "./pages/auth/AuthPage";
 import { AdminDashboard } from "./pages/admin/dashboard/AdminDashboard";
-
 import { BookingsPage } from './pages/admin/bookings/BookingsPage';
+
 import AdminProtectedRoute from "./routes/AdminProtectedRoute";
+
+import CustomerProtectedRoute from "./routes/CustomerProtectedRoute";
+import CustomerDashboard from "./pages/customer/dashboard/CustomerDashboard";
 
 function App() {
   const salonDataState = useSalonData();
@@ -54,6 +57,13 @@ function App() {
             <Route path="dashboard" element={<AdminDashboard />} />
             <Route path="bookings" element={<BookingsPage />} />
           </Route>
+        </Route>
+
+        <Route element={<CustomerProtectedRoute />}>
+          <Route
+            path="/customer/dashboard"
+            element={<CustomerDashboard />}
+          />
         </Route>
       </Routes>
     </>

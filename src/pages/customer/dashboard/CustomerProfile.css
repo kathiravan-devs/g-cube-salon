@@ -1,0 +1,139 @@
+
+.customer-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 28px;
+  background: var(--dark-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--white);
+  font-family: var(--font-body);
+}
+
+.customer-profile-header,
+.customer-profile-header > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.customer-profile-header {
+  justify-content: space-between;
+}
+
+.customer-profile-header h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.customer-profile-header > div > svg {
+  color: var(--gold);
+}
+
+.customer-profile-header button,
+.customer-profile-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--gold-line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--gold);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.customer-profile-header button:hover,
+.customer-profile-actions button:hover {
+  background: var(--gold-soft);
+}
+
+.customer-profile form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.customer-profile label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.customer-profile input {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  outline: none;
+  background: var(--surface-input);
+  color: var(--white);
+  font: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.customer-profile input:focus {
+  border-color: var(--gold);
+}
+
+.customer-profile input:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.customer-profile-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.customer-profile-actions button[type="submit"] {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--dark);
+  font-weight: 600;
+}
+
+.customer-profile-actions button[type="submit"]:hover {
+  background: var(--auth-gold-hover);
+}
+
+.customer-profile-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.customer-profile [role="alert"] {
+  margin: 0;
+  color: var(--danger);
+  font-size: 13px;
+}
+
+.customer-profile [role="status"] {
+  margin: 0;
+  color: var(--success);
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .customer-profile {
+    padding: 20px;
+  }
+
+  .customer-profile form {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

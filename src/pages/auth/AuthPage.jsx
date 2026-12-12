@@ -15,10 +15,9 @@ import {
 
 import { AuthError } from "../admin/login/authService";
 import { useAdminAuth } from "../../context/useAdminAuth";
-import {
-  loginCustomer,
-  registerCustomer,
-} from "../../services/customerAuthService";
+import { registerCustomer } from "../../services/customerAuthService";
+
+import { useCustomerAuth } from "../../context/useCustomerAuth";
 
 import "../admin/login/AdminLogin.css";
 import "./AuthPage.css";
@@ -55,10 +54,14 @@ function getApiError(error, fallback) {
 }
 
 export default function AuthPage({ salonData }) {
+
   const { login } = useAdminAuth();
+  const { login: loginCustomerUser } = useCustomerAuth();
+
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();
+
 
   const [role, setRole] = useState(
     searchParams.get("role") === "admin" || location.pathname === "/admin/login"
@@ -211,12 +214,11 @@ export default function AuthPage({ salonData }) {
         return;
       }
 
-      await loginCustomer({
+      await loginCustomerUser({
         username: values.username.trim(),
         password: values.password,
       });
 
-      // The public booking flow is not available yet, so return to the website.
       navigate("/", { replace: true });
     } catch (error) {
       if (role === "admin" && error instanceof AuthError) {
