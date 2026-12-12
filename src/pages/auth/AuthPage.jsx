@@ -219,7 +219,15 @@ export default function AuthPage({ salonData }) {
         password: values.password,
       });
 
-      navigate("/", { replace: true });
+      const destination = location.state?.from;
+
+      navigate(
+        destination
+          ? `${destination.pathname}${destination.search || ""}${destination.hash || ""}`
+          : "/",
+        { replace: true }
+      );
+      
     } catch (error) {
       if (role === "admin" && error instanceof AuthError) {
         setFormError(error.message);
