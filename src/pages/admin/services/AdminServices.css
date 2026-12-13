@@ -1,0 +1,532 @@
+/* ========================================
+   G CUBE SALON — ADMIN SERVICES
+======================================== */
+
+.admin-services {
+    width: 100%;
+    min-width: 0;
+    color: var(--white);
+    font-family: var(--font-body);
+}
+
+/* HEADER */
+
+.admin-services-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.admin-services-header h1 {
+    margin: 6px 0;
+    font-family: var(--font-heading);
+    font-size: clamp(34px, 4vw, 46px);
+    font-weight: 500;
+}
+
+.admin-services-header p {
+    margin: 0;
+    color: var(--text-subtle);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.admin-eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+/* HEADER ACTIONS */
+
+.admin-services-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-refresh-btn,
+.admin-add-service-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 0 17px;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.admin-refresh-btn {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--white);
+}
+
+.admin-refresh-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.admin-add-service-btn {
+    border: 1px solid var(--gold);
+    background: var(--gold);
+    color: var(--dark);
+}
+
+.admin-add-service-btn:hover:not(:disabled) {
+    background: var(--auth-gold-hover);
+    border-color: var(--auth-gold-hover);
+}
+
+.admin-refresh-btn:disabled,
+.admin-add-service-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ERROR */
+
+.admin-services-error {
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    border: 1px solid rgba(255, 133, 133, 0.35);
+    border-radius: 3px;
+    background: rgba(255, 133, 133, 0.06);
+    color: var(--danger);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* LOADING */
+
+.admin-services-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 220px;
+    color: var(--text-subtle);
+    font-size: 13px;
+}
+
+.admin-spin {
+    animation: admin-services-spin 1s linear infinite;
+}
+
+@keyframes admin-services-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* EMPTY STATE */
+
+.admin-services-empty {
+    padding: 65px 20px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--dark-2);
+    text-align: center;
+}
+
+.admin-services-empty h3 {
+    margin: 0 0 9px;
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.admin-services-empty p {
+    margin: 0;
+    color: var(--text-subtle);
+    font-size: 12px;
+}
+
+/* SERVICE GRID */
+
+.admin-services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* SERVICE CARD */
+
+.admin-service-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--dark-2);
+    transition: border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.admin-service-card:hover {
+    border-color: var(--gold-line);
+}
+
+.admin-service-card.is-inactive {
+    opacity: 0.72;
+}
+
+/* CARD HEADER */
+
+.admin-service-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.admin-service-card-top h3 {
+    margin: 0 0 7px;
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.admin-service-category {
+    color: var(--text-subtle);
+    font-size: 10px;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+/* STATUS */
+
+.admin-service-status {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.admin-service-status.active {
+    background: rgba(114, 201, 154, 0.12);
+    color: var(--success);
+}
+
+.admin-service-status.inactive {
+    background: rgba(255, 133, 133, 0.12);
+    color: var(--danger);
+}
+
+/* SERVICE DETAILS */
+
+.admin-service-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 17px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.admin-service-details>div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.admin-service-details span {
+    color: var(--text-subtle);
+    font-size: 10px;
+}
+
+.admin-service-details strong {
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+/* NOTE */
+
+.admin-service-note {
+    margin: 15px 0 0;
+    color: var(--text-subtle);
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* CARD ACTIONS */
+
+.admin-service-card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 22px;
+}
+
+.admin-service-edit-btn,
+.admin-service-status-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 39px;
+    padding: 0 13px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--white);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.admin-service-edit-btn {
+    flex: 1;
+}
+
+.admin-service-edit-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.admin-service-status-btn {
+    flex: 1.3;
+}
+
+.admin-service-status-btn.deactivate {
+    border-color: rgba(255, 133, 133, 0.3);
+    color: var(--danger);
+}
+
+.admin-service-status-btn.deactivate:hover:not(:disabled) {
+    background: rgba(255, 133, 133, 0.08);
+    border-color: var(--danger);
+}
+
+.admin-service-status-btn.activate {
+    border-color: rgba(114, 201, 154, 0.3);
+    color: var(--success);
+}
+
+.admin-service-status-btn.activate:hover:not(:disabled) {
+    background: rgba(114, 201, 154, 0.08);
+    border-color: var(--success);
+}
+
+.admin-service-edit-btn:disabled,
+.admin-service-status-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   SEARCH AND FILTERS
+======================================== */
+
+.admin-services-filters {
+    display: grid;
+    grid-template-columns: minmax(200px, 1.5fr) repeat(3, minmax(130px, 1fr)) auto;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.admin-services-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 0 13px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--surface-input);
+    color: var(--text-subtle);
+}
+
+.admin-services-search:focus-within {
+    border-color: var(--gold);
+}
+
+.admin-services-search input {
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 12px;
+}
+
+.admin-services-search input::placeholder {
+    color: var(--text-subtle);
+}
+
+.admin-services-filters select {
+    width: 100%;
+    min-width: 0;
+    height: 45px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    outline: none;
+    background: var(--surface-input);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.admin-services-filters select:focus {
+    border-color: var(--gold);
+}
+
+.admin-services-filters select option {
+    background: var(--dark-2);
+    color: var(--white);
+}
+
+.admin-services-clear-filters {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 45px;
+    padding: 0 13px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.admin-services-clear-filters:hover:not(:disabled) {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.admin-services-clear-filters:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.admin-services-result-count {
+    margin: 14px 0 18px;
+    color: var(--text-subtle);
+    font-size: 11px;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+    .admin-services-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-services-search {
+        grid-column: 1 / -1;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 520px) {
+    .admin-services-filters {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .admin-services-search {
+        grid-column: 1 / -1;
+    }
+
+    .admin-services-filters select {
+        font-size: 10px;
+        padding: 0 8px;
+    }
+
+    .admin-services-clear-filters {
+        grid-column: 1 / -1;
+        min-height: 40px;
+    }
+}
+
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .admin-services-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 640px) {
+    .admin-services-header {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .admin-services-actions {
+        width: 100%;
+    }
+
+    .admin-refresh-btn,
+    .admin-add-service-btn {
+        flex: 1;
+        min-height: 44px;
+    }
+
+    .admin-service-card {
+        padding: 18px;
+    }
+
+    .admin-service-card-top h3 {
+        font-size: 23px;
+    }
+
+    .admin-service-details {
+        gap: 8px;
+    }
+
+    .admin-service-details strong {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 380px) {
+    .admin-service-card-actions {
+        flex-direction: column;
+    }
+
+    .admin-service-edit-btn,
+    .admin-service-status-btn {
+        width: 100%;
+        min-height: 42px;
+    }
+}

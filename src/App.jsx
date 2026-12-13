@@ -16,6 +16,9 @@ import { Services } from "./pages/public/services/Services";
 import AuthPage from "./pages/auth/AuthPage";
 import { AdminDashboard } from "./pages/admin/dashboard/AdminDashboard";
 import { BookingsPage } from './pages/admin/bookings/BookingsPage';
+import AdminServices from "./pages/admin/services/AdminServices";
+import AdminCustomer from "./pages/admin/customers/AdminCustomer";
+import AdminGallery from "./pages/admin/gallery/AdminGallery";
 
 import AdminProtectedRoute from "./routes/AdminProtectedRoute";
 
@@ -107,6 +110,9 @@ function App() {
           <Route path="/admin" element={<AdminLayout />}>
             <Route path="dashboard" element={<AdminDashboard />} />
             <Route path="bookings" element={<BookingsPage />} />
+            <Route path="services" element={<AdminServices />} />
+            <Route path="customers" element={<AdminCustomer />} />
+            <Route path="gallery" element={<AdminGallery />} />
           </Route>
         </Route>
 
