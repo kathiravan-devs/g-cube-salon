@@ -1,4 +1,3 @@
-
 import {
   useCallback,
   useEffect,
@@ -7,120 +6,16 @@ import {
   useState,
 } from "react";
 
+import { getGalleryImages } from "../../../services/galleryService";
 import "./look-book.css";
 
 const PAGE_SIZE = 8;
 
-const CATEGORIES = {
-  all: "All",
-  men: "Men's Cuts",
-  women: "Women's Styles",
-  bridal: "Bridal & Party",
-  beard: "Beard & Grooming",
-};
+export default function Lookbook({ salonData }) {
+  const [looks, setLooks] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [galleryError, setGalleryError] = useState("");
 
-// Add each real photo to: public/images/gallery/
-// The src value must match the photo's filename.
-const LOOKS = [
-  {
-    title: "Skin Fade + Textured Top",
-    subtitle: "Modern. Clean. Timeless.",
-    category: "men",
-    src: "/images/gallery/skin-fade.webp",
-  },
-  {
-    title: "Layered Cut + Soft Waves",
-    subtitle: "Movement that frames your face.",
-    category: "women",
-    src: "/images/gallery/layered-waves.webp",
-  },
-  {
-    title: "Bridal Curl Updo",
-    subtitle: "Made for the biggest day.",
-    category: "bridal",
-    src: "/images/gallery/bridal-updo.webp",
-  },
-  {
-    title: "Sharp Fade + Beard Sculpt",
-    subtitle: "Defined lines, zero guesswork.",
-    category: "beard",
-    src: "/images/gallery/fade-beard.webp",
-  },
-  {
-    title: "Caramel Balayage Layers",
-    subtitle: "Sun-kissed colour, low upkeep.",
-    category: "women",
-    src: "/images/gallery/caramel-balayage.webp",
-  },
-  {
-    title: "Curly Taper Fade",
-    subtitle: "Keep the curls, lose the bulk.",
-    category: "men",
-    src: "/images/gallery/curly-taper.webp",
-  },
-  {
-    title: "Classic Beard Trim",
-    subtitle: "Tidy edges, natural shape.",
-    category: "beard",
-    src: "/images/gallery/beard-trim.webp",
-  },
-  {
-    title: "Fade with Hair Design",
-    subtitle: "A cut that carries a signature.",
-    category: "men",
-    src: "/images/gallery/hair-design.webp",
-  },
-  {
-    title: "Low Bun Party Style",
-    subtitle: "Elegant, secure, camera-ready.",
-    category: "bridal",
-    src: "/images/gallery/low-bun.webp",
-  },
-  {
-    title: "Long Layers Blow-Dry",
-    subtitle: "Glossy volume that lasts.",
-    category: "women",
-    src: "/images/gallery/long-layers.webp",
-  },
-  {
-    title: "Textured Crop",
-    subtitle: "Easy to style every morning.",
-    category: "men",
-    src: "/images/gallery/textured-crop.webp",
-  },
-  {
-    title: "Groom Beard Shaping",
-    subtitle: "Wedding-day sharp.",
-    category: "beard",
-    src: "/images/gallery/beard-shaping.webp",
-  },
-  {
-    title: "Braided Bridal Bun",
-    subtitle: "Traditional detail, modern finish.",
-    category: "bridal",
-    src: "/images/gallery/braided-bun.webp",
-  },
-  {
-    title: "Shoulder-Length Bob",
-    subtitle: "Clean, bold and effortless.",
-    category: "women",
-    src: "/images/gallery/shoulder-bob.webp",
-  },
-  {
-    title: "Pompadour Fade",
-    subtitle: "Volume on top, precision on the sides.",
-    category: "men",
-    src: "/images/gallery/pompadour-fade.webp",
-  },
-  {
-    title: "Stubble + Line-Up",
-    subtitle: "Short, sharp, sorted.",
-    category: "beard",
-    src: "/images/gallery/stubble-lineup.webp",
-  },
-];
-
-export default function Lookbook({salonData}) {
   const [activeCategory, setActiveCategory] = useState("all");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -130,49 +25,164 @@ export default function Lookbook({salonData}) {
   const openerRef = useRef(null);
   const touchStartX = useRef(null);
 
+  const loadGallery = useCallback(async () => {
+    try {
+      const data = await getGalleryImages();
+
+      if (!Array.isArray(data)) {
+        throw new Error("Invalid gallery response.");
+      }
+
+      const formattedImages = data
+        .filter((image) => image.active === true && image.imageUrl)
+        .map((image) => ({
+          id: image.id,
+          title: image.title || "G Cube Salon",
+          subtitle: image.caption || "",
+          altText: image.altText || image.title || "Salon work",
+          category: (image.category || "GENERAL").toUpperCase(),
+          src: image.imageUrl,
+        }));
+
+      setLooks(formattedImages);
+      setGalleryError("");
+      setActiveCategory("all");
+      setVisibleCount(PAGE_SIZE);
+      setActiveIndex(0);
+    } catch (error) {
+      setGalleryError(
+        error.response?.data?.message ||
+        error.message ||
+        "Unable to load gallery images."
+      );
+    }
+  }, []);
+
+  useEffect(() => {
+    let ignore = false;
+
+    async function initialLoad() {
+      try {
+        const data = await getGalleryImages();
+
+        if (ignore) return;
+
+        if (!Array.isArray(data)) {
+          throw new Error("Invalid gallery response.");
+        }
+
+        setLooks(
+          data
+            .filter((image) => image.active === true && image.imageUrl)
+            .map((image) => ({
+              id: image.id,
+              title: image.title || "G Cube Salon",
+              subtitle: image.caption || "",
+              altText: image.altText || image.title || "Salon work",
+              category: (image.category || "GENERAL").toUpperCase(),
+              src: image.imageUrl,
+            }))
+        );
+      } catch (error) {
+        if (!ignore) {
+          setGalleryError(
+            error.response?.data?.message ||
+            error.message ||
+            "Unable to load gallery images."
+          );
+        }
+      } finally {
+        if (!ignore) setLoading(false);
+      }
+    }
+
+    initialLoad();
+
+    return () => {
+      ignore = true;
+    };
+  }, []);
+
+  const handleRetry = async () => {
+    setLoading(true);
+    setGalleryError("");
+    await loadGallery();
+    setLoading(false);
+  };
+
+  // Build categories from backend data
+  const categories = useMemo(() => {
+    const uniqueCategories = [
+      ...new Set(looks.map((look) => look.category)),
+    ];
+
+    return [
+      { key: "all", label: "All" },
+      ...uniqueCategories.map((category) => ({
+        key: category,
+        label: category
+          .toLowerCase()
+          .replace(/_/g, " ")
+          .replace(/\b\w/g, (char) => char.toUpperCase()),
+      })),
+    ];
+  }, [looks]);
+
+  // Filter gallery images
   const filteredLooks = useMemo(
     () =>
-      LOOKS.filter(
+      looks.filter(
         (look) =>
           activeCategory === "all" ||
           look.category === activeCategory
       ),
-    [activeCategory]
+    [looks, activeCategory]
   );
 
   const visibleLooks = filteredLooks.slice(0, visibleCount);
   const currentLook = filteredLooks[activeIndex];
 
+  // Change category
   const handleFilter = (category) => {
     setActiveCategory(category);
     setVisibleCount(PAGE_SIZE);
     setActiveIndex(0);
   };
 
+
+  // Navigate to next image
   const showNext = useCallback(() => {
-    setActiveIndex((previous) =>
-      (previous + 1) % filteredLooks.length
+    if (filteredLooks.length === 0) return;
+
+    setActiveIndex(
+      (previous) => (previous + 1) % filteredLooks.length
     );
   }, [filteredLooks.length]);
 
+  // Navigate to previous image
   const showPrevious = useCallback(() => {
-    setActiveIndex((previous) =>
-      (previous - 1 + filteredLooks.length) %
-      filteredLooks.length
+    if (filteredLooks.length === 0) return;
+
+    setActiveIndex(
+      (previous) =>
+        (previous - 1 + filteredLooks.length) %
+        filteredLooks.length
     );
   }, [filteredLooks.length]);
 
+  // Open lightbox
   const openLightbox = (index, event) => {
     openerRef.current = event.currentTarget;
     setActiveIndex(index);
     setIsOpen(true);
   };
 
+  // Close lightbox
   const closeLightbox = () => {
     setIsOpen(false);
   };
 
-  // Open and close the native dialog.
+  // Native dialog handling
   useEffect(() => {
     const dialog = dialogRef.current;
 
@@ -185,7 +195,7 @@ export default function Lookbook({salonData}) {
     }
   }, [isOpen]);
 
-  // Keyboard navigation.
+  // Keyboard navigation
   useEffect(() => {
     if (!isOpen) return;
 
@@ -201,13 +211,13 @@ export default function Lookbook({salonData}) {
     };
   }, [isOpen, showNext, showPrevious]);
 
-  // Restore focus after the dialog closes.
+  // Restore focus after closing
   const handleDialogClose = () => {
     setIsOpen(false);
     openerRef.current?.focus();
   };
 
-  // Mobile swipe navigation.
+  // Mobile swipe navigation
   const handleTouchStart = (event) => {
     if (event.target.closest(".thumbs")) return;
 
@@ -218,7 +228,8 @@ export default function Lookbook({salonData}) {
     if (touchStartX.current === null) return;
 
     const difference =
-      event.changedTouches[0].clientX - touchStartX.current;
+      event.changedTouches[0].clientX -
+      touchStartX.current;
 
     touchStartX.current = null;
 
@@ -246,64 +257,120 @@ export default function Lookbook({salonData}) {
         </p>
       </header>
 
-      {/* Category filters */}
-      <div className="filters" role="group" aria-label="Filter looks">
-        {Object.entries(CATEGORIES).map(([key, label]) => (
-          <button
-            key={key}
-            type="button"
-            className="chip"
-            aria-pressed={activeCategory === key}
-            onClick={() => handleFilter(key)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+      {/* Loading */}
+      {loading && (
+        <div className="gallery-state" role="status">
+          Loading gallery images...
+        </div>
+      )}
 
-      {/* Gallery photos */}
-      <ul className="grid">
-        {visibleLooks.map((look, index) => (
-          <li key={look.src} style={{ "--d": index % PAGE_SIZE }}>
-            <button
-              type="button"
-              className="tile"
-              aria-label={`View ${look.title}`}
-              onClick={(event) => openLightbox(index, event)}
-            >
-              <img
-                src={look.src}
-                alt={look.title}
-                loading="lazy"
-              />
+      {/* Error */}
+      {!loading && galleryError && (
+        <div className="gallery-state" role="alert">
+          <p>{galleryError}</p>
 
-              <span className="cap">
-                <b>{look.title}</b>
-                <small>{CATEGORIES[look.category]}</small>
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
-
-      {/* Load more */}
-      <div className="more">
-        <p className="count" aria-live="polite">
-          Showing {visibleLooks.length} of {filteredLooks.length} looks
-        </p>
-
-        {visibleCount < filteredLooks.length && (
           <button
             type="button"
             className="btn-more"
-            onClick={() =>
-              setVisibleCount((previous) => previous + PAGE_SIZE)
-            }
+            onClick={handleRetry}
           >
-            Load More
+            Try Again
           </button>
-        )}
-      </div>
+        </div>
+      )}
+
+      {/* Empty gallery */}
+      {!loading && !galleryError && looks.length === 0 && (
+        <div className="gallery-state">
+          No gallery images available yet.
+        </div>
+      )}
+
+      {!loading && !galleryError && looks.length > 0 && (
+        <>
+          {/* Category filters */}
+          <div
+            className="filters"
+            role="group"
+            aria-label="Filter gallery images"
+          >
+            {categories.map(({ key, label }) => (
+              <button
+                key={key}
+                type="button"
+                className="chip"
+                aria-pressed={activeCategory === key}
+                onClick={() => handleFilter(key)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {/* Gallery grid */}
+          {filteredLooks.length > 0 ? (
+            <ul className="grid">
+              {visibleLooks.map((look, index) => (
+                <li
+                  key={look.id}
+                  style={{ "--d": index % PAGE_SIZE }}
+                >
+                  <button
+                    type="button"
+                    className="tile"
+                    aria-label={`View ${look.title}`}
+                    onClick={(event) =>
+                      openLightbox(index, event)
+                    }
+                  >
+                    <img
+                      src={look.src}
+                      alt={look.altText}
+                      loading="lazy"
+                      decoding="async"
+                    />
+
+                    <span className="cap">
+                      <b>{look.title}</b>
+                      <small>
+                        {look.category.replace(/_/g, " ")}
+                      </small>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="gallery-state">
+              No images found in this category.
+            </div>
+          )}
+
+          {/* Load more */}
+          {filteredLooks.length > 0 && (
+            <div className="more">
+              <p className="count" aria-live="polite">
+                Showing {visibleLooks.length} of{" "}
+                {filteredLooks.length} looks
+              </p>
+
+              {visibleCount < filteredLooks.length && (
+                <button
+                  type="button"
+                  className="btn-more"
+                  onClick={() =>
+                    setVisibleCount(
+                      (previous) => previous + PAGE_SIZE
+                    )
+                  }
+                >
+                  Load More
+                </button>
+              )}
+            </div>
+          )}
+        </>
+      )}
 
       {/* Image lightbox */}
       <dialog
@@ -317,7 +384,7 @@ export default function Lookbook({salonData}) {
           }
         }}
       >
-        {currentLook && (
+        {isOpen && currentLook && (
           <>
             <div
               className="lb-media"
@@ -326,7 +393,8 @@ export default function Lookbook({salonData}) {
             >
               <img
                 src={currentLook.src}
-                alt={currentLook.title}
+                alt={currentLook.altText}
+                decoding="async"
               />
 
               <button
@@ -350,7 +418,7 @@ export default function Lookbook({salonData}) {
               <div className="thumbs">
                 {filteredLooks.map((look, index) => (
                   <button
-                    key={look.src}
+                    key={look.id}
                     type="button"
                     aria-label={`Show ${look.title}`}
                     aria-current={activeIndex === index}
@@ -364,12 +432,19 @@ export default function Lookbook({salonData}) {
 
             <div className="lb-info">
               <h3 id="lb-t">{currentLook.title}</h3>
+
               <p>{currentLook.subtitle}</p>
+
               <hr />
 
-              <a className="cta" href={salonData?.phoneHref}>
-                Call to Book
-              </a>
+              {salonData?.phoneHref && (
+                <a
+                  className="cta"
+                  href={salonData.phoneHref}
+                >
+                  Call to Book
+                </a>
+              )}
             </div>
 
             <div className="lb-top">
