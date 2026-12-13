@@ -5,12 +5,11 @@ const API_BASE_URL = (
 ).replace(/\/$/, "");
 
 export const api = axios.create({
-  baseURL: API_BASE_URL,
-  withCredentials: true,
-  headers: {
-    Accept: "application/json",
-    "Content-Type": "application/json",
-  },
+    baseURL: API_BASE_URL,
+    withCredentials: true,
+    headers: {
+        Accept: "application/json",
+    },
 });
 
 const CSRF_COOKIE_NAME = "XSRF-TOKEN";

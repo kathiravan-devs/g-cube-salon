@@ -19,6 +19,8 @@ import { BookingsPage } from './pages/admin/bookings/BookingsPage';
 import AdminServices from "./pages/admin/services/AdminServices";
 import AdminCustomer from "./pages/admin/customers/AdminCustomer";
 import AdminGallery from "./pages/admin/gallery/AdminGallery";
+import AdminBusinessHours from "./pages/admin/businesshours/AdminBusinessHours";
+import AdminSalonSettings from "./pages/admin/salon-settings/AdminSalonSettings";
 
 import AdminProtectedRoute from "./routes/AdminProtectedRoute";
 
@@ -113,6 +115,8 @@ function App() {
             <Route path="services" element={<AdminServices />} />
             <Route path="customers" element={<AdminCustomer />} />
             <Route path="gallery" element={<AdminGallery />} />
+            <Route path="business-hours" element={<AdminBusinessHours />} />
+            <Route path="salon" element={<AdminSalonSettings />} />
           </Route>
         </Route>
 
