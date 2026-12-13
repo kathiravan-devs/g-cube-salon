@@ -40,8 +40,6 @@ async function getCsrfToken() {
       .then((response) => {
         const token = response.data?.token;
 
-        console.log(token)
-
         if (!token) {
           throw new Error(
             "CSRF token missing from server response."
