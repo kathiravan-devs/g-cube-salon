@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || "https://gcube-salon-backend.onrender.com/api/v1/salon"
+  import.meta.env.VITE_API_BASE_URL || "https://gcube-salon-backend.onrender.com"
 ).replace(/\/$/, "");
 
 export const api = axios.create({
