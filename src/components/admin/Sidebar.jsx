@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 
 import {
   LayoutDashboard,
@@ -13,7 +13,7 @@ import {
   LogOut,
   Menu,
   X,
-  ChevronDown,
+  // ChevronDown,
 } from "lucide-react";
 
 import "./Sidebar.css";
@@ -177,7 +177,7 @@ function Sidebar({
         {/* Bottom section */}
         <div className="sidebar-bottom">
           {/* Admin profile */}
-          <div className="sidebar-profile">
+          <Link className="sidebar-profile" to="/admin/profile">
             <div className="profile-avatar">
               {adminName.charAt(0).toUpperCase()}
             </div>
@@ -192,11 +192,11 @@ function Sidebar({
               </span>
             </div>
 
-            <ChevronDown
+            {/* <ChevronDown
               size={17}
               className="profile-chevron"
-            />
-          </div>
+            /> */}
+          </Link>
 
           {/* Logout */}
           <button
