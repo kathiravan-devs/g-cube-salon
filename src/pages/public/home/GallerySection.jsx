@@ -1,10 +1,77 @@
 
-import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import { images } from '../../../data/gallery';
-import './gallery-section.css';
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+
+import { getGalleryImages } from "../../../services/galleryService";
+
+import "./gallery-section.css";
 
 export function GallerySection() {
+    const [images, setImages] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [galleryError, setGalleryError] = useState("");
+    const [retryKey, setRetryKey] = useState(0);
+
+    useEffect(() => {
+        let ignore = false;
+
+        async function loadGalleryImages() {
+            try {
+                const data = await getGalleryImages();
+
+                if (ignore) return;
+
+                if (!Array.isArray(data)) {
+                    throw new Error("Invalid gallery response.");
+                }
+
+                const activeImages = data
+                    .filter(
+                        (image) =>
+                            image.active === true && image.imageUrl
+                    )
+                    .slice(0, 6)
+                    .map((image) => ({
+                        id: image.id,
+                        title: image.title || "G Cube Salon",
+                        altText:
+                            image.altText ||
+                            image.title ||
+                            "G Cube Salon styling work",
+                        imageURL: image.imageUrl,
+                    }));
+
+                setImages(activeImages);
+                setGalleryError("");
+            } catch (error) {
+                if (!ignore) {
+                    setGalleryError(
+                        error.response?.data?.message ||
+                        error.message ||
+                        "Unable to load gallery images."
+                    );
+                }
+            } finally {
+                if (!ignore) {
+                    setLoading(false);
+                }
+            }
+        }
+
+        loadGalleryImages();
+
+        return () => {
+            ignore = true;
+        };
+    }, [retryKey]);
+
+    const handleRetry = () => {
+        setLoading(true);
+        setGalleryError("");
+        setRetryKey((previous) => previous + 1);
+    };
+
     return (
         <section
             className="gallery-section"
@@ -32,23 +99,51 @@ export function GallerySection() {
                 </Link>
             </div>
 
-            <div className="gallery-grid">
-                {images.map((image, index) => (
-                    <Link
-                        key={image.id}
-                        to="/gallery"
-                        className="gallery-item"
-                        aria-label={`View salon gallery, image ${index + 1}`}
+            {loading && (
+                <div className="gallery-message" role="status">
+                    Loading gallery images...
+                </div>
+            )}
+
+            {!loading && galleryError && (
+                <div className="gallery-message" role="alert">
+                    <p>{galleryError}</p>
+
+                    <button
+                        type="button"
+                        className="gallery-retry"
+                        onClick={handleRetry}
                     >
-                        <img
-                            src={image.imageURL}
-                            alt={`G Cube Salon hairstyle and styling work ${index + 1}`}
-                            loading={index < 3 ? 'eager' : 'lazy'}
-                            decoding="async"
-                        />
-                    </Link>
-                ))}
-            </div>
+                        Try Again
+                    </button>
+                </div>
+            )}
+
+            {!loading && !galleryError && images.length === 0 && (
+                <div className="gallery-message">
+                    No gallery images available yet.
+                </div>
+            )}
+
+            {!loading && !galleryError && images.length > 0 && (
+                <div className="gallery-grid">
+                    {images.map((image, index) => (
+                        <Link
+                            key={image.id}
+                            to="/gallery"
+                            className="gallery-item"
+                            aria-label={`View ${image.title} in the full gallery`}
+                        >
+                            <img
+                                src={image.imageURL}
+                                alt={image.altText}
+                                loading={index < 2 ? "eager" : "lazy"}
+                                decoding="async"
+                            />
+                        </Link>
+                    ))}
+                </div>
+            )}
         </section>
     );
 }
