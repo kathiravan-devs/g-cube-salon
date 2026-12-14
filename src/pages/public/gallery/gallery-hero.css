@@ -1,7 +1,7 @@
 
 
 :root {
-    --gallery-hero-image: url('../../../public/images/gallery/gallery-hero.png');
+    --gallery-hero-image: url('./images/gallery/gallery-hero.png');
 }
 /* ==============================
    GALLERY HERO
