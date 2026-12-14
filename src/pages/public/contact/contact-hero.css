@@ -1,16 +1,3 @@
-/* =========================================================
-   CONTACT HERO: first block of the Contact page
-
-   Needs from global.css:  --page-padding, --font-heading, --dark, --dark-rgb,
-                           --white, --text-muted, --line
-   Needs from buttons.css: .btn, .btn-primary, .btn-whatsapp
-
-   Every class starts with .contact-hero. Vite bundles all CSS into one global
-   sheet, so generic names like .hero-title would collide with the home hero.
-
-   Layers, back to front: --dark background, photo (::before), content.
-   ========================================================= */
-
 .contact-hero {
     --photo-h: clamp(170px, 52vw, 280px); /* phones: height of the photo band above the text */
 
@@ -27,9 +14,6 @@
     border-bottom: 1px solid var(--line);
 }
 
-/* Photo: pinned to the right edge, greyscale to match the palette.
-   Its left edge fades into the page colour, so there is no seam and the text
-   always sits on near-black. Delete the filter line to keep the photo in colour. */
 .contact-hero::before {
     content: "";
     position: absolute;

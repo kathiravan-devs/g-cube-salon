@@ -6,7 +6,7 @@ import {
   LogIn,
   Menu,
   X,
-  LayoutDashboard,
+  UserCog,
   UserRound,
 } from "lucide-react";
 
@@ -92,7 +92,7 @@ export function Header({ salonData }) {
               onClick={closeMenu}
             >
               <span>{admin ? "Admin Dashboard" : "My Account"}</span>
-              {admin ? <LayoutDashboard /> : <UserRound />}
+              {admin ? <UserCog /> : <UserRound />}
             </Link>
           ) : (
             <Link
