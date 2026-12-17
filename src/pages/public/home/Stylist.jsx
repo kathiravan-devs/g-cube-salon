@@ -20,7 +20,7 @@ export function Stylist() {
             <div className="stylist-content">
                 <div className="stylist-image">
                     <img
-                        src="/images/stylist.png"
+                        src="/images/stylist/stylist.png"
                         alt="Tamil Selvan, stylist at G Cube Salon"
                         loading="lazy"
                         decoding="async"

@@ -42,8 +42,12 @@
 
 .story-image-caption span {
     color: var(--gold);
-    font-size: 11px;
+    background-color: var(--surface-raised);
+    font-size: 12px;
     letter-spacing: 4px;
+
+    padding: 4px 8px;
+    border-radius: 30px;
 }
 
 .story-image-caption h3 {

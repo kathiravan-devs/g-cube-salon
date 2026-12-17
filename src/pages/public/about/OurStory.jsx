@@ -7,7 +7,7 @@ function OurStory() {
     <section className="our-story">
       <div className="story-image">
         <img
-          src="/images/gautham-at-work.jpg"
+          src="./images/stylist/stylist-at-work.jpeg"
           alt="Gautham working at G Cube Salon"
         />
         <div className="story-image-caption">

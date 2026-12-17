@@ -12,6 +12,8 @@
   background-position: center;
   background-repeat: no-repeat;
   overflow: hidden;
+
+  border-bottom: 1px solid var(--line);
 }
 
 .about-hero-overlay {
