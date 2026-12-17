@@ -7,7 +7,8 @@
   align-items: center;
   padding: 80px 5.5%;
 
-  background-image: url('./images/about/about-hero.png');
+  /* Vite serves files in /public from the site root. */
+  background-image: url('../../../../public/images/stylist/stylist-at-work.jpeg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -34,7 +35,6 @@
   max-width: 450px;
 }
 
-
 .about-hero h1 {
   font-family: var(--font-heading);
   font-size: clamp(58px, 7vw, 88px);
@@ -52,8 +52,6 @@
   color: var(--text-subtle);
 }
 
-/* Responsive */
-
 @media (max-width: 768px) {
   .about-hero {
     min-height: 500px;
@@ -64,7 +62,7 @@
   .about-hero-overlay {
     background: linear-gradient(
       90deg,
-     var(--dark),
+      var(--dark),
       rgba(0, 0, 0, 0.65)
     );
   }
