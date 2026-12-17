@@ -80,7 +80,7 @@ export default function AuthPage({ salonData }) {
     email: "",
     name: "",
     username: "",
-    phone: "",
+    phone: "+91",
     password: "",
     confirmPassword: "",
   });
