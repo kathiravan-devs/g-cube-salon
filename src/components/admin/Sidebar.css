@@ -1,4 +1,3 @@
-
 .admin-sidebar {
   --gold: #c9a45f;
   --gold-light: #e2c17e;
@@ -215,7 +214,7 @@
 
 /* Logout */
 
-.sidebar-logout {
+.sidebar-logout, .sidebar-home {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -234,9 +233,11 @@
   cursor: pointer;
 
   transition: color 0.2s ease;
+
+  text-decoration: none;
 }
 
-.sidebar-logout:hover:not(:disabled) {
+.sidebar-logout:hover:not(:disabled), .sidebar-home:hover:not(:disabled) {
   color: var(--gold-light);
 }
 
@@ -256,6 +257,10 @@
   display: none;
 }
 
+.sidebar-menu-toggle[aria-expanded='true'] {
+  display: none;
+}
+
 /* Focus accessibility */
 
 .sidebar-link:focus-visible,
@@ -266,7 +271,6 @@
   outline: 2px solid var(--gold-light);
   outline-offset: 3px;
 }
-
 /* Tablet and mobile */
 
 @media (max-width: 768px) {
@@ -357,6 +361,7 @@
 /* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
+
   .admin-sidebar,
   .sidebar-link,
   .sidebar-logout {

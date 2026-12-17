@@ -1,7 +1,7 @@
 .booking-details-overlay {
     position: fixed;
     inset: 0;
-    z-index: 1000;
+    z-index: 1002;
     display: flex;
     justify-content: flex-end;
     background: rgba(0, 0, 0, 0.7);

@@ -10,7 +10,7 @@ import { BookingDetails } from "./BookingDetails";
 
 import "./BookingsPage.css";
 
-const PAGE_SIZE = 3;
+const PAGE_SIZE = 7;
 
 function calculateStats(bookings) {
   return {

@@ -13,6 +13,7 @@ import {
   LogOut,
   Menu,
   X,
+  ArrowLeft
   // ChevronDown,
 } from "lucide-react";
 
@@ -177,7 +178,11 @@ function Sidebar({
         {/* Bottom section */}
         <div className="sidebar-bottom">
           {/* Admin profile */}
-          <Link className="sidebar-profile" to="/admin/profile">
+          <Link
+            className="sidebar-profile"
+            to="/admin/profile"
+            onClick={closeSidebar}
+          >
             <div className="profile-avatar">
               {adminName.charAt(0).toUpperCase()}
             </div>
@@ -196,6 +201,13 @@ function Sidebar({
               size={17}
               className="profile-chevron"
             /> */}
+          </Link>
+
+          <Link
+            to="/"
+            className="sidebar-home">
+            <ArrowLeft />
+            Home
           </Link>
 
           {/* Logout */}
