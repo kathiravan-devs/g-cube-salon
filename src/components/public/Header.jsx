@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import {
   Phone,
@@ -17,8 +17,34 @@ import "../header.css";
 
 export function Header({ salonData }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef(null);
 
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    function handleOutsideClick(event) {
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(event.target)
+      ) {
+        closeMenu();
+      }
+    }
+
+    function handleEscape(event) {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    }
+
+    document.addEventListener("pointerdown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
 
   const {
     admin,
@@ -37,7 +63,7 @@ export function Header({ salonData }) {
     : "/customer/dashboard";
 
   return (
-    <header className="site-header">
+    <header className="site-header" ref={headerRef}>
       <div className="header-brand">
         <Link to="/" className="brand-link" onClick={closeMenu}>
           <img
