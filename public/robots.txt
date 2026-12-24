@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://g-cube-salon.vercel.app/sitemap.xml
