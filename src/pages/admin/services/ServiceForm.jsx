@@ -1,8 +1,9 @@
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+
 import { X, Save } from "lucide-react";
 
-import './ServiceForm.css'
+import "./ServiceForm.css";
 
 const initialForm = {
     name: "",
@@ -15,6 +16,25 @@ const initialForm = {
     active: true,
 };
 
+const getInitialForm = (service, categories) => {
+    if (!service) return initialForm;
+
+    const category = categories.find(
+        (item) => item.slug === service.categorySlug
+    );
+
+    return {
+        name: service.name || "",
+        categoryId: category ? String(category.id) : "",
+        audience: service.audience || "ALL",
+        priceType: service.priceType || "FIXED",
+        price: service.price ?? "",
+        durationMinutes: service.durationMinutes ?? "",
+        note: service.note || "",
+        active: service.active ?? true,
+    };
+};
+
 export default function ServiceForm({
     categories = [],
     service = null,
@@ -22,32 +42,13 @@ export default function ServiceForm({
     onSubmit,
     onClose,
 }) {
-    const [form, setForm] = useState(initialForm);
+    const [form, setForm] = useState(() =>
+        getInitialForm(service, categories)
+    );
+
     const [error, setError] = useState("");
 
     const isEditing = Boolean(service);
-
-    useEffect(() => {
-        if (service) {
-            const category = categories.find(
-                (item) => item.slug === service.categorySlug
-            );
-
-            setForm({
-                name: service.name || "",
-                categoryId: category ? String(category.id) : "",
-                audience: service.audience || "ALL",
-                priceType: service.priceType || "FIXED",
-                price: service.price ?? "",
-                durationMinutes: service.durationMinutes ?? "",
-                note: service.note || "",
-                active: service.active ?? true,
-            });
-        } else {
-            setForm(initialForm);
-        }
-        setError("");
-    }, [service, categories]);
 
     const handleChange = (event) => {
         const { name, value, type, checked } = event.target;
@@ -119,7 +120,8 @@ export default function ServiceForm({
             >
                 <div className="service-form-header">
                     <div>
-                        <p> SERVICE MANAGEMENT </p>
+                        <p>SERVICE MANAGEMENT</p>
+
                         <h2 id="service-form-title">
                             {isEditing ? "Edit Service" : "Add Service"}
                         </h2>
@@ -144,6 +146,7 @@ export default function ServiceForm({
 
                     <label>
                         Service Name
+
                         <input
                             name="name"
                             value={form.name}
@@ -155,6 +158,7 @@ export default function ServiceForm({
 
                     <label>
                         Category
+
                         <select
                             name="categoryId"
                             value={form.categoryId}
@@ -162,6 +166,7 @@ export default function ServiceForm({
                             required
                         >
                             <option value="">Select category</option>
+
                             {categories
                                 .filter((category) => category.active)
                                 .map((category) => (
@@ -178,6 +183,7 @@ export default function ServiceForm({
                     <div className="service-form-row">
                         <label>
                             Audience
+
                             <select
                                 name="audience"
                                 value={form.audience}
@@ -191,6 +197,7 @@ export default function ServiceForm({
 
                         <label>
                             Price Type
+
                             <select
                                 name="priceType"
                                 value={form.priceType}
@@ -205,6 +212,7 @@ export default function ServiceForm({
                     <div className="service-form-row">
                         <label>
                             Price (₹)
+
                             <input
                                 type="number"
                                 name="price"
@@ -218,6 +226,7 @@ export default function ServiceForm({
 
                         <label>
                             Duration (minutes)
+
                             <input
                                 type="number"
                                 name="durationMinutes"
@@ -232,6 +241,7 @@ export default function ServiceForm({
 
                     <label>
                         Note (optional)
+
                         <textarea
                             name="note"
                             value={form.note}
@@ -248,6 +258,7 @@ export default function ServiceForm({
                             checked={form.active}
                             onChange={handleChange}
                         />
+
                         Active service
                     </label>
 
@@ -262,6 +273,7 @@ export default function ServiceForm({
 
                         <button type="submit" disabled={saving}>
                             <Save size={16} />
+
                             {saving
                                 ? "Saving..."
                                 : isEditing

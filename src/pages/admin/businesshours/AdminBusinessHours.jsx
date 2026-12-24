@@ -25,13 +25,6 @@ const DAYS = [
     { value: "SUNDAY", label: "Sunday" },
 ];
 
-const createDefaultSchedule = () =>
-    DAYS.map((day) => ({
-        dayOfWeek: day.value,
-        openTime: "09:00",
-        closeTime: "21:00",
-        isClosed: false,
-    }));
 
 const normalizeTime = (time) => time?.slice(0, 5) || "";
 

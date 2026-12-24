@@ -5,4 +5,20 @@
         <loc>https://g-cube-salon.vercel.app/</loc>
     </url>
 
+    <url>
+        <loc>https://g-cube-salon.vercel.app/services</loc>
+    </url>
+
+    <url>
+        <loc>https://g-cube-salon.vercel.app/about</loc>
+    </url>
+
+    <url>
+        <loc>https://g-cube-salon.vercel.app/gallery</loc>
+    </url>
+
+    <url>
+        <loc>https://g-cube-salon.vercel.app/contact</loc>
+    </url>
+
 </urlset>

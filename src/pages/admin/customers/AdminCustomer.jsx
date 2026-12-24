@@ -44,8 +44,37 @@ export default function AdminCustomers() {
     }, []);
 
     useEffect(() => {
-        fetchCustomers();
-    }, [fetchCustomers]);
+        let ignore = false;
+
+        const loadCustomers = async () => {
+            try {
+                setError("");
+
+                const data = await getAdminCustomers();
+
+                if (!ignore) {
+                    setCustomers(Array.isArray(data) ? data : []);
+                }
+            } catch (err) {
+                if (!ignore) {
+                    setError(
+                        err.response?.data?.message ||
+                        "Unable to load customers. Please try again."
+                    );
+                }
+            } finally {
+                if (!ignore) {
+                    setLoading(false);
+                }
+            }
+        };
+
+        loadCustomers();
+
+        return () => {
+            ignore = true;
+        };
+    }, []);
 
     const filteredCustomers = useMemo(() => {
         const query = searchTerm.trim().toLowerCase();

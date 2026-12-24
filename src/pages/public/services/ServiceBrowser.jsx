@@ -41,10 +41,10 @@ function ServiceRow({ service, salonData }) {
 export function ServicesBrowser({
     audience,
     onAudienceChange,
-    categories, 
-    services, 
+    categories,
+    services,
     salonData,
-    loading, 
+    loading,
     error
 }) {
     const [activeCategory, setActiveCategory] = useState("all");
@@ -68,7 +68,7 @@ export function ServicesBrowser({
                     (service) => service.categorySlug === category.slug,
                 ),
             ),
-        [audienceServices],
+        [categories, audienceServices]
     );
 
     // One group per category; just one group when a tab is selected
@@ -95,8 +95,8 @@ export function ServicesBrowser({
     }
 
 
-    if(loading) return (<h1>Loading...</h1>);
-    if(error) return(<h1>{error}</h1>)
+    if (loading) return (<h1>Loading...</h1>);
+    if (error) return (<h1>{error}</h1>)
 
     return (
         <section

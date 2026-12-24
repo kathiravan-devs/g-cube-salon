@@ -71,35 +71,54 @@ export default function AdminServices() {
         }
     }, []);
 
-    // ----------------------------------
-    // FETCH ACTIVE CATEGORIES
-    // ----------------------------------
 
-    const fetchCategories = useCallback(async () => {
-        setCategoriesLoading(true);
-
-        try {
-            const data = await getAdminCategories();
-
-            setCategories(
-                Array.isArray(data)
-                    ? data.filter((category) => category.active === true)
-                    : []
-            );
-        } catch (err) {
-            setError(
-                err.response?.data?.message ||
-                "Unable to load service categories."
-            );
-        } finally {
-            setCategoriesLoading(false);
-        }
-    }, []);
 
     useEffect(() => {
-        fetchServices();
-        fetchCategories();
-    }, [fetchServices, fetchCategories]);
+        let ignore = false;
+
+        const loadInitialData = async () => {
+            const [servicesResult, categoriesResult] = await Promise.allSettled([
+                getAdminServices(),
+                getAdminCategories(),
+            ]);
+
+            if (ignore) return;
+
+            if (servicesResult.status === "fulfilled") {
+                const data = servicesResult.value;
+                setServices(Array.isArray(data) ? data : []);
+            } else {
+                setError(
+                    servicesResult.reason?.response?.data?.message ||
+                    "Unable to load services. Please try again."
+                );
+            }
+
+            if (categoriesResult.status === "fulfilled") {
+                const data = categoriesResult.value;
+
+                setCategories(
+                    Array.isArray(data)
+                        ? data.filter((category) => category.active === true)
+                        : []
+                );
+            } else {
+                setError(
+                    categoriesResult.reason?.response?.data?.message ||
+                    "Unable to load service categories."
+                );
+            }
+
+            setLoading(false);
+            setCategoriesLoading(false);
+        };
+
+        loadInitialData();
+
+        return () => {
+            ignore = true;
+        };
+    }, []);
 
     const filteredServices = useMemo(() => {
         return services.filter((service) => {

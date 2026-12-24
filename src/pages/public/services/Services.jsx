@@ -12,6 +12,11 @@ export function Services() {
 
   return (
     <>
+      <title>Salon Services | G Cube Salon</title>
+      <meta
+        name="description"
+        content="Explore professional salon services at G Cube Salon, Tirubuvanam."
+      />
       <main>
         <ServiceHero gender={gender} />
         <ServicesBrowser
