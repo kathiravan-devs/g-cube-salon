@@ -59,18 +59,20 @@
 .info-text {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 4px;
     min-width: 0;
 }
 
-.info-title {
-    font-size: 0.875rem;
-    font-weight: 500;
-    line-height: 1.4;
-    transition: color 0.2s ease;
+.info-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
 }
 
 .info-subtitle {
+    display: block;
+    margin: 0;
     font-size: 0.75rem;
     line-height: 1.4;
     color: var(--text-subtle);
