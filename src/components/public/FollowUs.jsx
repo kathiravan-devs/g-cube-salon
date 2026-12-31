@@ -1,8 +1,74 @@
 import { ArrowRight } from "lucide-react";
 import "../follow-us.css";
+import { useState, useEffect } from "react";
+import { getGalleryImages } from "../../services/galleryService";
 
-export function FollowUs({salonData}) {
+export function FollowUs({ salonData }) {
   const instagramUrl = salonData?.instagramUrl;
+
+  const [images, setImages] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [galleryError, setGalleryError] = useState("");
+  const [retryKey, setRetryKey] = useState(0);
+
+  useEffect(() => {
+    let ignore = false;
+
+    async function loadGalleryImages() {
+      try {
+        const data = await getGalleryImages();
+
+        if (ignore) return;
+
+        if (!Array.isArray(data)) {
+          throw new Error("Invalid gallery response.");
+        }
+
+        const activeImages = data
+          .filter(
+            (image) =>
+              image.active === true && image.imageUrl
+          )
+          .slice(0, 3)
+          .map((image) => ({
+            id: image.id,
+            title: image.title || "G Cube Salon",
+            altText:
+              image.altText ||
+              image.title ||
+              "G Cube Salon styling work",
+            imageURL: image.imageUrl,
+          }));
+
+        setImages(activeImages);
+        setGalleryError("");
+      } catch (error) {
+        if (!ignore) {
+          setGalleryError(
+            error.response?.data?.message ||
+            error.message ||
+            "Unable to load gallery images."
+          );
+        }
+      } finally {
+        if (!ignore) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadGalleryImages();
+
+    return () => {
+      ignore = true;
+    };
+  }, [retryKey]);
+
+  const handleRetry = () => {
+    setLoading(true);
+    setGalleryError("");
+    setRetryKey((previous) => previous + 1);
+  };
 
   return (
     <section className="follow-us" aria-labelledby="follow-us-title">
@@ -26,11 +92,37 @@ export function FollowUs({salonData}) {
             <ArrowRight aria-hidden="true" />
           </a>
         </div>
-        <div className="follow-us__gallery">
-          <img src="/images/service/hair-cut-men.jpg" alt="Men's haircut at G Cube Salon" loading="lazy" />
-          <img src="/images/service/hair-cut-men.jpg" alt="Hair styling at G Cube Salon" loading="lazy" />
-          <img src="/images/service/hair-cut-men.jpg" alt="Salon haircut detail" loading="lazy" />
-        </div>
+        {loading && (
+          <div className="gallery-message" role="status">
+            Loading gallery images...
+          </div>
+        )}
+
+        {!loading && galleryError && (
+          <div className="gallery-message" role="alert">
+            <p>{galleryError}</p>
+
+            <button
+              type="button"
+              className="gallery-retry"
+              onClick={handleRetry}
+            >
+              Try Again
+            </button>
+          </div>
+        )}
+        {!loading && !galleryError && images.length > 0 && (
+          <div className="follow-us__gallery">
+            {images.map((image, index) => (
+                <img
+                  src={image.imageURL}
+                  alt={image.altText}
+                  loading={index < 2 ? "eager" : "lazy"}
+                  decoding="async"
+                />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

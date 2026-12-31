@@ -19,8 +19,8 @@ export function Home() {
       <OurServices categories={categories} services={services} loading={loading} error={error} />
       <Stylist />
       <GallerySection />
-      <FollowUs salonData={salonData} />
       <Reviews />
+      <FollowUs salonData={salonData} />
       <BookingUnavailable salonData={salonData} />
     </>
   );
